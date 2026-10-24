@@ -364,11 +364,17 @@ print(f"{count=}")
 # want commas before every 3 digits? Use , in an f-string:
 x = 1234567890
 print(f'{x:,}') # 1,234,567,890
+# Same with a float
+f = 10173.1234
+f'{f:,.1}'
 
 x = 987654321.4567890
 print(f'{x:,}')  # 987,654,321.456789
 
 print(f'{x:,.2f}') # 987,654,321.46
+
+>>> f"{dt:%Y-%m-%d}"
+'2046-10-31'
 
 #
 # Fuzzy string match.
@@ -492,6 +498,10 @@ re.match(r'''\s*([a-zA-Z]+)\s*(?:([a-zA-Z]+)\s*=\s*(.*))?''',
          '  div class="green"  ')
 # the class=green part is optional because of the enclosing (?: )
 # but if it's there, we can capture class and green inside it.
+
+# Use the walrus operator
+if match := UNITS_RE‍.search(string):
+    return match.groups()
 
 # Transliteration:
 # https://docs.python.org/3/library/stdtypes.html#str.maketrans
@@ -968,7 +978,7 @@ From                       To                        Use
 seconds since the epoch    struct_time in UTC        gmtime()
 seconds since the epoch    struct_time in localtime  localtime()
 seconds since the epoch    datetime (localtime)      datetime.fromtimestamp()
-seconds since the epoch    datetime (utc)            datetime.utcfromtimestamp()
+seconds since the epoch    datetime (utc)            datetime.fromtimestamp(timestamp, UTC)
 struct_time in UTC         seconds since the epoch   calendar.timegm()
 struct_time in local time  seconds since the epoch   time.mktime()
 datetime                   date                      d.date()
@@ -986,6 +996,10 @@ datetime                   seconds since the epoch   time.mktime(dt.timetuple())
 '2019-07-22T19:46:20.164427'
 >>> f"{dt:%Y-%m-%d %H:%M}"        # Only in Python >= 3.6
 '2019-07-22 19:46'
+>>> f"{dt:%Y-%m-%d}"
+'2019-07-22'
+>>> now.isoformat()
+'2026-10-24T09:41:02.986116'
 
 # for no zero padding, add a dash:
 >>> d.strftime("%H:%M")
@@ -1017,7 +1031,9 @@ AttributeError: 'datetime.timedelta' object has no attribute 'hours'
 >>> td.seconds
 
 
-# Setting fixed parts of datetime
+# Setting fixed parts of datetime.
+# Generally, don't use this for arithmetic, since it rejects things like
+# minute=61; use the more flexible timedelta instead.
 dt = dt.replace(hour=11, minute=59)
 
 #
@@ -1106,15 +1122,27 @@ datetime.datetime.strptime('2016-01-01', '%Y-%m-%d')
 # Same thing with decimal seconds:
 datetime.datetime.strptime('2016-01-01.234', '%Y-%m-%d.%f')
 
+# There's also fromisoformat() if that's the format you have
+datetime.fromisoformat('2026-10-24T09:41:02.986116')
+# which happily doesn't need the decimal, even though strptime would
+datetime.fromisoformat('2026-10-24T09:41:02')
+
 # To parse AM/PM, use %I %p instead of %H:
 datetime.strptime('3/14/2025\t5:23 PM MST', '%m/%d/%Y\t%I:%M %p MST')
 
 # datetime to Unix timestamp:
 time.mktime(d.timetuple())
 
-# Unix timestamp to datetime:
-datetime.datetime.fromtimestamp(1553010256)
-datetime.datetime.utcfromtimestamp(1553010256)
+# Unix timestamp to naive datetime:
+datetime.fromtimestamp(1553010256)
+
+# Unix timestamp to datetime in local timezone:
+datetime.fromtimestamp(1553010256).astimezone()
+
+# utcfromtimestamp is deprecated, because it was broken by design,
+# returning an unaware datetime (what idiot designed that?)
+# so instead, do this:
+datetime.fromtimestamp(timestamp, timezone.utc)
 
 # Unfortunately there's no way, with just the Python core,
 # to parse a date that might or might not have decimal seconds.
@@ -1193,13 +1221,19 @@ localtime = othertime.astimezone(localtz)
 # (backport in pypi), or use dateutil.tz
 
 # Don't create a datetime using tzinfo=! It will give the wrong result:
->>> dt.datetime(year=2021,month=6,day=25,hour=10,minute=0,tzinfo=pytz.timezone("America/New_York")).astimezone(dt.timezone.utc)
+>>> dt.datetime(year=2021,month=6,day=25,hour=10,minute=0,tzinfo=pytz.timezone("America/New_York")).astimezone(dt.timezone.utc)   # DON'T DO THIS
 datetime.datetime(2021, 6, 25, 14, 56, tzinfo=datetime.timezone.utc)
 # Instead, you can do one of these:
 >>> dt.datetime(year=2021,month=6,day=25,hour=10,minute=0).astimezone(pytz.timezone("America/New_York")).astimezone(dt.timezone.utc)
 datetime.datetime(2021, 6, 25, 16, 0, tzinfo=datetime.timezone.utc)
 >>> pytz.timezone("America/New_York").localize(dt.datetime(2021,6,25,10)).astimezone(pytz.utc)
 datetime.datetime(2021, 6, 25, 14, 0, tzinfo=<UTC>)
+
+# In python 3.11+ you can use datetime.UTC instead of datetime.timezone.utc.
+# Note that's datetime.UTC, not datetime.datetime.UTC
+
+# ISO format: use fromisoformat() and isoformat()
+# Don't use "%Y-%m-%dT%H:%M:%SZ" to parse, it will lose the timezone info.
 
 # A datetime.tzinfo object is a set of rules that include when to switch
 # between DST and ST; it's not just an offset.
@@ -1217,13 +1251,13 @@ MT.tzname(time_summer)
 
 # Don't use utcnow or utcfromtimestamp in modern python.
 # They might even be deprecated soon. Instead:
-from datetime import timezone
-utcnow = datetime.now(tz=timezone.utc)
-datetime.fromtimestamp(1571595618.0, tz=timezone.utc
+from datetime import datetime, UTC
+utcnow = datetime.now(tz=UTC)
+datetime.fromtimestamp(1571595618.0, tz=UTC)
 
 # Take an unaware UTC datetime, like what comes from ephem.Date.datetime()
 # and make it aware:
-utctime = observer.date.datetime.replace(tzinfo=timezone.utc))
+utctime = observer.date.datetime.replace(tzinfo=UTC))
 # Note that despite what "replace" might imply, this does not
 # replace anything in the original object, merely creates a new copy.
 
@@ -1293,6 +1327,10 @@ PosixPath('.')
 >>> p.resolve()
 PosixPath('/home/username/pathlib')
 
+# extensions
+new_path = old_path.with_suffix(".html")                # preferred
+new_path = old_path.parent / (old_path.stem + ".html")  # also works
+
 # Other methods include .mkdir(), .rmdir(), .unlink().rename(), .exists(),
 # .is_dir(), .is_file(), .stat(), .iterdir(),
 # .open(), .read_bytes(), .read_text(), .write_bytes(), .write_text()
@@ -1321,13 +1359,23 @@ for filename in Path('/').rglob('*.py'):
 # Read lines from a subprocess as they appear, both stdout and stderr:
 outstring = subprocess.check_output(arglist)
 
+'''
+When launching a subprocess, consider passing the keyword arguments capture_output, text, and check to subprocess‍.run.
+
+Passing capture_output=True will capture both stdout & stderr from the subprocess.
+
+Passing text=True will decode the captured output into strings (instead of providing raw bytes).
+
+Passing check=True will raise an exception if the subprocess exited with an error code.
+'''
+
 # To suppress stderr, add stderr=subprocess.DEVNULL
 # stdout can't be redirected with check_output.
 # To capture only stderr:
 output = subprocess.run(arglist, stdout=subprocess.DEVNULL,
                         stderr=subprocess.PIPE).stderr
 
-# More complicated way:
+# More complicated way, needed to run something and not wait
 import subprocess
 
 proc = subprocess.Popen(["cmd", "arg"], check=True, stdout=subprocess.PIPE)
@@ -2114,6 +2162,9 @@ def enumval(e):
             return i
     return None
 
+# Complete list of key events in GTK3:
+python3 -c "from gi.repository import Gdk; print('\n'.join(sorted(n for n in dir(Gdk) if n.startswith('KEY_'))))"
+
 # This is also a useful hint for how to look up an arbitrary string
 # in the environment.
 # list from http://www.pygtk.org/pygtk2reference/gtk-constants.html#gtk-response-type-constants
@@ -2556,6 +2607,12 @@ print(df.to_string())    # not recommended for huge datasets
 # Extract every other row: use iloc
 alt_rows = df.iloc[::2]
 
+# Reading a CSV into a #Python #Pandas data frame? Use the "dtype" keyword arg
+#and a dict to specify dtypes, and avoid the int64/float64/str defaults:
+df = pd.read_csv(filename, dtype={'VendorID':'int8',
+                                  'passenger_count':'int8', 'RateCodeID':'int8',
+                                  'payment_type':'int8'})
+
 # OPTION 2:
 with pd.option_context('display.max_rows', None,
                        'display.max_columns', None,
@@ -2686,6 +2743,10 @@ def bbb():
 ################################################################
 # Walrus operator (3.8 and up)
 ################################################################
+
+# Use with RE:
+if match := UNITS_RE‍.search(string):
+    return match.groups()
 
 if (n := len(a)) > 10:
     print(f"List is too long ({n} elements, expected <= 10)")
@@ -2977,6 +3038,55 @@ def debug_signal_handler(signal, frame):
     pdb.set_trace()
 import signal
 signal.signal(signal.SIGINT, debug_signal_handler)
+
+################################################################
+# Debugging memory leaks
+################################################################
+
+# Note: tracemalloc only monitors Python-allocated memory,
+# so it doesn't help with libraries like PIL or gdk-pixbuf
+# that allocate memory from C.
+
+import gc
+import tracemalloc
+import resource
+
+tracemalloc.start()
+
+last_snapshot = None
+num_calls = 0
+
+def rss_mb():
+    with open("/proc/self/status") as f:
+        for line in f:
+            if line.startswith("VmRSS:"):
+                return int(line.split()[1]) / 1024  # kB -> MB
+
+def mem_snapshot():
+    global last_snapshot, num_calls
+
+    num_calls += 1
+
+    # Get memory snapshot
+    snapshot = tracemalloc.take_snapshot()
+    current, peak = tracemalloc.get_traced_memory()
+
+    if last_snapshot:
+        top_stats = snapshot.compare_to(last_snapshot, 'lineno')
+    else:
+        top_stats = snapshot.statistics('lineno')
+
+    print("Call", num_calls, ": Top 10 memory allocations:")
+    for stat in top_stats[:10]:
+        print(stat)
+    print(f"  Current memory: {current / 1024 / 1024:.2f} MB")
+    print(f"  Peak memory: {peak / 1024 / 1024:.2f} MB")
+
+    last_snapshot = snapshot
+
+    print("  Total memory used:",
+          resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, "MB")
+    print("  Current memory used:", rss_mb(), "MB")
 
 
 ################################################################
