@@ -28,6 +28,14 @@ try:
 except:
     print("pyfiglet isn't available: can't draw big chord names")
 
+try:
+    from termcolor import cprint
+except ModuleNotFoundError:
+    try:
+        from rich import print as richprint
+    except ModuleNotFoundError:
+        pass
+
 
 # How many times to repeat each note or chord that's played
 REPEAT_PLAY = 2
@@ -667,7 +675,7 @@ def strip_numbers(s):
 last_string = -1
 last_fret = -1
 
-def note_flashcard(numteststrings=None, numtestfrets=None):
+def note_flashcards(numteststrings=None, numtestfrets=None):
     """Run a series of note flashcards.
        Eventually, record statistics and time.
     """
@@ -679,10 +687,10 @@ def note_flashcard(numteststrings=None, numtestfrets=None):
             correct, note = one_note_flashcard(numteststrings, numtestfrets)
             tot_runs += 1
             if correct:
-                print("Correct!")
+                print_colortext_truefalse("Correct!", True)
                 num_correct += 1
             else:
-                print("Sorry, it was", note)
+                print_colortext_truefalse("Sorry, it was %s" % note, False)
 
     except KeyboardInterrupt:
         elapsed_time = time.time() - start_time
@@ -741,7 +749,14 @@ def one_note_flashcard(numteststrings, numtestfrets):
             chordcode += '0'
 
     print(fret_notation_to_string(chordcode))
-    play_notes(note)
+    # I'm conflicted on whether to play the note.
+    # It takes some time, so it messes up the timing stats if the user
+    # is fast, and it means you can't play in a public area.
+    # And someone with perfect pitch might end up using that as the cue
+    # rather than the fret diagram, not that I'd know.
+    # Probably best to leave it disabled.
+    # play_notes(note)
+
     note = strip_numbers(note)
     print("Note? ", end='')
     notechoice = input().strip().upper()
@@ -855,6 +870,22 @@ def random_c_song(num_chords=None, delaysec=2, structure=None):
         sys.stdout.flush()
         play_chord(chord)
     print()
+
+
+def print_colortext_truefalse(text, tf):
+    """print text in green if tf is true, red if it's false,
+       using termcolor or rich. If neither is available, just print.
+    """
+    if tf:
+        color = 'green'
+    else:
+        color = 'red'
+    if 'termcolor' in sys.modules:
+        return cprint(text, "white", "on_%s" % color)
+    elif 'rich' in sys.modules:
+        return richprint('[bold white on %s]%s' % (color, text))
+    else:
+        return print(text)
 
 
 def read_config():
@@ -982,7 +1013,7 @@ if __name__ == '__main__':
                 print("Couldn't parse strings, frets arguments", rest)
                 sys.exit(1)
 
-        note_flashcard(num_strings, num_frets)
+        note_flashcards(num_strings, num_frets)
         sys.exit(0)
 
     elif args.play:
