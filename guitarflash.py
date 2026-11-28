@@ -269,7 +269,7 @@ def chord_to_notes(chord_tab):
     chord_notes = []
     for stringno, string_fret in enumerate(chord_tab):
         if string_fret == 'x' or string_fret == ' ':
-            chord_notes.append('')
+            # chord_notes.append('')
             continue
         # In this notation, a barre goes at the end, e.g. 'b1'
         # so when we see a b, we're done
@@ -278,7 +278,7 @@ def chord_to_notes(chord_tab):
         if string_fret == 'o':
             string_fret = '0'
         chord_notes.append(fretboard_to_note(GUITAR_STRINGS[stringno],
-                                             int(string_fret)))
+                                             int(string_fret, 16)))
     return chord_notes
 
 
@@ -355,7 +355,12 @@ def chord_to_string(chord):
 
 
 MIN_FRETS_DISPLAYED = 5
+DOTS_AT = [3, 5, 7, 9, 12]
+
 def fret_notation_to_string(fret_notation):
+    """Translate shorthand notation like 'x00221' to a full ASCII chord diagram.
+       Digits can be hex so they can go up to fret 16.
+    """
     # print("fret_notation_to_string", fret_notation)
 
     # If it's a barre chord, it should have something like 'b1' tacked on.
@@ -365,27 +370,34 @@ def fret_notation_to_string(fret_notation):
     else:
         barre = None
 
-    nut = ""
+    nut = " "
     for string in fret_notation:
         if string == "x":
             nut = nut + " x"  # x means don't play this string
         else:
             nut = nut + " _"
-    retstr = "%s\n" % nut
+    retstr = '%s\n' % nut
 
     frets_displayed = MIN_FRETS_DISPLAYED
     for ch in fret_notation:
-        if ch.isdigit():
-            fretnum = int(ch)
+        try:
+            fretnum = int(ch, 16)
             frets_displayed = max(frets_displayed, fretnum)
+        except ValueError:
+            print("invalid character '%s' in '%s'" % (ch, fret_notation))
 
     for fret_number in range(1, frets_displayed+1):
         if fret_number == barre:
             retstr += ' ' + '\u25A0' * 11 + '\n'
             continue
-        fret = ""
+        if fret_number == 12:
+            fret = '='
+        elif fret_number in DOTS_AT:
+            fret = '-'
+        else:
+            fret = ' '
         for string in fret_notation:
-            if string == str(fret_number):
+            if string == '%x' % fret_number:
                 # fret = fret + " O"
                 # Various unicode blocks that could substitute.
                 # None of them are particularly satisfying:
@@ -652,55 +664,98 @@ def strip_numbers(s):
     return s
 
 
-last_note = " "
+last_string = -1
+last_fret = -1
 
-def note_flashcard(allow_sharps=False, just_strings=False):
-    """Run one note flashcard round"""
-    global last_note
-    while True:
-        note = random.choice(list(NOTE2STRING.keys()))
-        if last_note[0] == note[0]:
-            continue
-        if allow_sharps or '#' not in note:
-            break
-    print("initial note:", note)
-    note = strip_numbers(note)
-    fretted = ['-'] * 6
-    for somenote in NOTE2STRING:
-        if strip_numbers(somenote) == note:
-            print("Adding", somenote, ':', NOTE2STRING[somenote])
-            fretted[NOTE2STRING[somenote][0]] = str(NOTE2STRING[somenote][1])
-    print("fretted:", fretted)
-    print("fretted:", ''.join(fretted))
-    # chord_to_string(fretted)
-    print(fret_notation_to_string(fretted))
-    # display_note(fretted)
-    sys.exit(0)
-
-
-def single_note_flashcard(allow_sharps=False, just_strings=False):
-    """Run one single-note flashcard round
-       e.g. A3, F2
+def note_flashcard(numteststrings=None, numtestfrets=None):
+    """Run a series of note flashcards.
+       Eventually, record statistics and time.
     """
-    global last_note
+    tot_runs = 0
+    num_correct = 0
+    start_time = time.time()
+    try:
+        while True:
+            correct, note = one_note_flashcard(numteststrings, numtestfrets)
+            tot_runs += 1
+            if correct:
+                print("Correct!")
+                num_correct += 1
+            else:
+                print("Sorry, it was", note)
+
+    except KeyboardInterrupt:
+        elapsed_time = time.time() - start_time
+        hours = elapsed_time // 3600
+        minutes = (elapsed_time % 3600) // 60
+        seconds = (elapsed_time % 3600) % 60
+        if hours:
+            timestr = '%d hours ' % hours
+        else:
+            timestr = ''
+        if minutes:
+            timestr += '%d minutes ' % minutes
+        if seconds:
+            timestr += '%d seconds' % seconds
+        print("%d correct out of %d tries in %s" % (num_correct, tot_runs,
+                                                    timestr))
+
+
+def one_note_flashcard(numteststrings, numtestfrets):
+    """Run one note flashcard round.
+       teststrings: list, which strings can be tested (falsy allows all).
+                    1 is the high E, 6 is low E.
+       testfrets: list, which frets can be tested (falsy allows all).
+       Display the fretboard, prompt the user and read the answer,
+       then return True, note if correct, False, note if not.
+    """
+    global last_string, last_fret
+
+    # Note: strings here are numbered starting with the low E string,
+    # not the high E string, because that's how they're displayed.
+
+    teststrings = list(range(1, 6))
+    testfrets = list(range(1, 12))
+    if numteststrings:
+        teststrings = teststrings[:numteststrings]
+    if numtestfrets:
+        testfrets = testfrets[:numtestfrets]
+
     while True:
-        note = random.choice(list(NOTE2STRING.keys()))
-        if last_note[0] == note[0]:
-            continue
-        if allow_sharps or '#' not in note:
+        string = random.choice(teststrings)
+        fret = random.choice(testfrets)
+
+        if string != last_string or fret != last_fret:
             break
 
-    print("\n\n\nnote:")
-    print(bigtext(note))
-    time.sleep(3)
-    for i in range(REPEAT_PLAY):
-        play_notes(note)
-        time.sleep(1)
-    time.sleep(3)
-    display_note(note)
+    last_string = string
+    last_fret = fret
+
+    note = fretboard_to_note(GUITAR_STRINGS[string-1], int(fret))
+
+    chordcode = ''
+    for st in range(1, 6):
+        if st == string:
+            chordcode += '%1x' % fret
+        else:
+            chordcode += '0'
+
+    print(fret_notation_to_string(chordcode))
     play_notes(note)
-    time.sleep(1)
-    last_note = note
+    note = strip_numbers(note)
+    print("Note? ", end='')
+    notechoice = input().strip().upper()
+    if notechoice == note:
+        return True, note
+    # If note is sharp, need to allow for the flat version too.
+    # Unfortunately because of the upper() the flat is now a B
+    if len(notechoice) > 1 and notechoice.endswith('B'):
+        noteindex = basicnotes.index(note)
+        note = (basicnotes[(noteindex+1) % len(basicnotes)][0] + 'b').upper()
+        if notechoice == note:
+            return True, note
+
+    return False, note
 
 
 def test_chord_progressions():
@@ -841,9 +896,10 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(description="Guitar Flashcards")
     parser.add_argument('-c', "--chord_test", action="store_true",
-                        help="Test the user on knowledge of chords")
+                        help="Test the user on knowledge of chords.\n")
     parser.add_argument('-n', "--note_test", action="store_true",
-                        help="Test the user on knowledge of individual notes")
+                        help="Test the user on knowledge of individual notes\n"
+                        "Optionally, pass #strings and #frets")
     parser.add_argument('-p', "--play", action="store_true",
                         help="Play the specified chords. "
                              "If -a is specified, play all known variants, "
@@ -905,6 +961,7 @@ if __name__ == '__main__':
         chords = re.split(r"\s+|,", args.use_chords)
         for ch in rest:
             chords.append(ch)
+
     elif args.show_chords:
         if args.show_chords != True:
             chords = re.split(r"\s+|,", args.show_chords)
@@ -912,6 +969,22 @@ if __name__ == '__main__':
             chords = []
         for ch in rest:
             chords.append(ch)
+
+    elif args.note_test:
+        num_strings = 6
+        num_frets = 12
+        if len(rest):
+            try:
+                num_strings = int(rest[0])
+                if len(rest) > 1:
+                    num_frets = int(rest[1])
+            except ValueError:
+                print("Couldn't parse strings, frets arguments", rest)
+                sys.exit(1)
+
+        note_flashcard(num_strings, num_frets)
+        sys.exit(0)
+
     elif args.play:
         chords = rest
     else:
@@ -959,15 +1032,11 @@ if __name__ == '__main__':
 
     try:
         while True:
-            if args.chord_test and args.note_test:
+            if args.chord_test:
                 if random.randint(0, 1):
                     chord_flashcard(chords=chords)
-                else:
-                    note_flashcard(allow_sharps=args.allow_sharps)
             elif args.chord_test:
                 chord_flashcard(chords=chords)
-            elif args.note_test:
-                note_flashcard(allow_sharps=args.allow_sharps)
 
     except KeyboardInterrupt:
         print("Bye!")
