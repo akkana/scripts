@@ -388,11 +388,12 @@ def fret_notation_to_string(fret_notation):
 
     frets_displayed = MIN_FRETS_DISPLAYED
     for ch in fret_notation:
-        try:
-            fretnum = int(ch, 16)
-            frets_displayed = max(frets_displayed, fretnum)
-        except ValueError:
-            print("invalid character '%s' in '%s'" % (ch, fret_notation))
+        if ch != 'x' and ch != 'b':
+            try:
+                fretnum = int(ch, 16)
+                frets_displayed = max(frets_displayed, fretnum)
+            except ValueError:
+                print("invalid character '%s' in '%s'" % (ch, fret_notation))
 
     for fret_number in range(1, frets_displayed+1):
         if fret_number == barre:
