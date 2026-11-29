@@ -10,6 +10,7 @@ import sys
 import subprocess
 import socket
 import fcntl
+import psutil
 import struct
 import re
 import argparse
@@ -46,12 +47,15 @@ def ping(host):
 
 def fping(network):
     """Ping all hosts on the given network.
-       Return a list of the hosts that responded.
+       Return a list of all the hosts, whether they responded or not.
        Raises FileNotFoundError if fping isn't installed.
     """
-    proc = subprocess.Popen(["fping", "-c1", "-t1000"]
-                            + [ network + '.'
-                                + str(i) for i in range(1,256) ],
+    # Other options in the absence of fping: arping or nmap -sn
+    args = ["fping", "-c1", "-t1000"] \
+        + [ network + '.'
+            + str(i) for i in range(1,256) ]
+    # print("Running:", args)
+    proc = subprocess.Popen(args,
                             stdout = subprocess.PIPE,
                             stderr = subprocess.PIPE)
     proc_out = proc.communicate()
@@ -66,6 +70,7 @@ def fping(network):
 
     hits = []
     for line in proc_out[0].decode("utf-8").split('\n'):
+        # Only interested in lines that start with with an IP address
         match = re.match(r'([0-9]{1,3}[\.]){3}([0-9]{1,3})', line)
         if match:
             hits.append(match.group())
@@ -76,6 +81,13 @@ def arp(host):
        Return the MAC if it answers, None if it doesn't.
        If arp doesn't exist on the machine, raises FileNotFoundError.
     """
+
+    # XXX Update this to call ip -j neigh show <ip> for a host.
+    # Can also use ip -j -4 neigh show, with no address, to show the
+    # whole table in one call (-4 only shows IPv4 entries).
+
+
+
     if arpreq:
         return arpreq(host)
 
@@ -135,6 +147,15 @@ def scan(iface, port=None):
     myip = ip_addr(iface)
     mynetwork = '.'.join(myip.split('.')[0:3])
 
+
+    """Return {ip: mac} for this machine's IPv4 interfaces."""
+    localaddrs = {}
+    for ifname, addrs in psutil.net_if_addrs().items():
+        mac = next((a.address for a in addrs if a.family == psutil.AF_LINK), None)
+        for a in addrs:
+            if a.family == socket.AF_INET and not a.address.startswith("127."):
+                localaddrs[a.address] = mac
+
     if (g_debugging):
         print("My IP is", myip, "on", iface)
         print("My network is", mynetwork)
@@ -169,7 +190,9 @@ def scan(iface, port=None):
 
         mac = arp(hostip)
         if not mac:
+            print("No mac for", hostip)
             continue
+        print(hostip, "->", mac)
 
         if match_mac:
             oui = match_mac(mac)
