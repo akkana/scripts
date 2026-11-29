@@ -357,22 +357,22 @@ def chord_to_string(chord):
             return
 
     if chord:
-        return f"  {chord}\n" + fret_notation_to_string(fret_notation)
+        return f"  {chord}\n" + fret_notation_to_diagram(fret_notation)
     else:
-        return fret_notation_to_string(fret_notation)
+        return fret_notation_to_diagram(fret_notation)
 
 
 MIN_FRETS_DISPLAYED = 5
 DOTS_AT = [3, 5, 7, 9, 12]
 
-def fret_notation_to_string(fret_notation):
+def fret_notation_to_diagram(fret_notation):
     """Translate shorthand notation like 'x00221' to a full ASCII chord diagram.
        Digits can be hex so they can go up to fret 16.
     """
-    # print("fret_notation_to_string", fret_notation)
 
     # If it's a barre chord, it should have something like 'b1' tacked on.
-    if fret_notation[-2] == 'b' and fret_notation[-1].isdigit():
+    if len(fret_notation) > 6 and \
+       fret_notation[-2] == 'b' and fret_notation[-1].isdigit():
         barre = int(fret_notation[-1])
         fret_notation = fret_notation[:-2]
     else:
@@ -387,15 +387,18 @@ def fret_notation_to_string(fret_notation):
     retstr = '%s\n' % nut
 
     frets_displayed = MIN_FRETS_DISPLAYED
-    for ch in fret_notation:
-        if ch != 'x' and ch != 'b':
+    for ch in fret_notation[:6]:
+        if ch != 'x':
             try:
                 fretnum = int(ch, 16)
                 frets_displayed = max(frets_displayed, fretnum)
             except ValueError:
                 print("invalid character '%s' in '%s'" % (ch, fret_notation))
 
-    for fret_number in range(1, frets_displayed+1):
+    # Loop over the frets that need to be displayed, plus one
+    # in case a note is just below one of the fret markers.
+    for fret_number in range(1, frets_displayed+2):
+        # First, any dots at the side of the frets
         if fret_number == barre:
             retstr += ' ' + '\u25A0' * 11 + '\n'
             continue
@@ -405,6 +408,8 @@ def fret_notation_to_string(fret_notation):
             fret = '-'
         else:
             fret = ' '
+
+        # Now for the strings
         for string in fret_notation:
             if string == '%x' % fret_number:
                 # fret = fret + " O"
@@ -743,13 +748,13 @@ def one_note_flashcard(numteststrings, numtestfrets):
     note = fretboard_to_note(GUITAR_STRINGS[string-1], int(fret))
 
     chordcode = ''
-    for st in range(1, 6):
+    for st in range(1, 7):
         if st == string:
             chordcode += '%1x' % fret
         else:
             chordcode += '0'
 
-    print(fret_notation_to_string(chordcode))
+    print(fret_notation_to_diagram(chordcode))
     # I'm conflicted on whether to play the note.
     # It takes some time, so it messes up the timing stats if the user
     # is fast, and it means you can't play in a public area.
@@ -811,7 +816,7 @@ def chords_with_notes(notes):
     for chord, fretboard, chordnotes_detail, chordnotes in matches:
         print()
         print(chord, "    ", fretboard, "    ", chordnotes_detail)
-        print(fret_notation_to_string(fretboard).strip())
+        print(fret_notation_to_diagram(fretboard).strip())
         print("%2s%2s%2s%2s%2s%2s" % tuple(chordnotes))
 
 
