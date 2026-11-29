@@ -150,6 +150,9 @@ if __name__ == '__main__':
 
     saw_err = False
     for f in sys.argv[1:]:
+        if '.doc' in f.lower():
+            print("Are you trying to add headers to a Word file?")
+            continue
         try:
             do_file(f)
         except RuntimeError as e:
