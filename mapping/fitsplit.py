@@ -10,6 +10,7 @@
    (without PyTopo, you'll just get CSV).
 """
 
+# Useful keys in the resulting data
 CSV_KEYS = [ "timestamp", "latitude", "longitude", "enhanced_altitude",
              "distance", "enhanced_speed", "power", "cadence",
              "motor_power", "ebike_assist_mode", "ebike_battery_level",
@@ -20,9 +21,9 @@ import fitdecode
 import sys
 
 try:
-    from pytopo import TrackPoints
+    from pytopo.TrackPoints import TrackPoints
 except:
-    print("Warning: couldn't import pytopo.TrackPoints, won't save GPX",
+    print("Warning: couldn't import pytopo.TrackPoints",
           file=sys.stderr)
     import subprocess
 
@@ -59,31 +60,15 @@ def handle_gps_point(fields, trackpoints):
 
 
 def read_fit_file(filename, outgpxname=None, outcsvname=None):
-    """Read a .fit file. Export to GPX and/or CSV files.
+    """Read a .fit file. Return trackpoints (if pytopo is available, else None),
+       and the rest of the data as a list of dictionaries.
     """
 
-    if outcsvname:
-        outcsv = open(outcsvname, 'w')
-        print(','.join(CSV_KEYS), file=outcsv)
-
+    data = []
+    if 'pytopo.TrackPoints' in sys.modules:
+        trackpoints = TrackPoints()
     else:
-        outcsv = None
-
-    if outgpxname:
-        if 'pytopo.TrackPoints' in sys.modules:
-            trackpoints = TrackPoints()
-        else:
-            trackpoints = None
-            # Try to use gpsbabel
-            try:
-                subprocess.call(["gpsbabel",
-                                 "-i", "garmin_fit", "-f", filename,
-                                 "-o", "gpx", "-F", outgpxname])
-            except:
-                print("Can't export trackpoints: need pytopo.TrackPoints module"
-                      " or gpsbabel installed",
-                      file=sys.stderr)
-                outgpxname = None
+        trackpoints = None
 
     with fitdecode.FitReader(filename) as fit:
         for frame in fit:
@@ -127,16 +112,34 @@ def read_fit_file(filename, outgpxname=None, outcsvname=None):
                    and fields['position_lat'] and fields['position_long']:
                     handle_gps_point(fields, trackpoints)
 
-                if outcsv:
-                    out_line = ""
-                    print(','.join([ str(fields[key])
-                                     if key in fields
-                                     else ''
-                                     for key in CSV_KEYS
-                                    ]),
-                          file=outcsv)
+                data.append(fields)
+
+    return trackpoints, data
+
+
+def export_fit_file(filename, outgpxname=None, outcsvname=None):
+    """Read a .fit file. Export to GPX and/or CSV files.
+    """
+    trackpoints, data = read_fit_file(filename)
+
+    if outcsvname:
+        outcsv = open(outcsvname, 'w')
+        print(','.join(CSV_KEYS), file=outcsv)
+
+    else:
+        outcsv = None
+
 
     if outcsv:
+        for fields in data:
+            out_line = ""
+            print(','.join([ str(fields[key])
+                             if key in fields
+                             else ''
+                             for key in CSV_KEYS
+                            ]),
+                  file=outcsv)
+
         outcsv.close()
         if os.path.exists(outcsvname):
             print("Saved CSV to", outcsvname)
@@ -146,6 +149,17 @@ def read_fit_file(filename, outgpxname=None, outcsvname=None):
     if outgpxname:
         if trackpoints:
             trackpoints.save_GPX(outgpxname)
+        else:
+            # Try to use gpsbabel
+            try:
+                subprocess.call(["gpsbabel",
+                                 "-i", "garmin_fit", "-f", filename,
+                                 "-o", "gpx", "-F", outgpxname])
+            except:
+                print("Can't export trackpoints: need pytopo.TrackPoints module"
+                      " or gpsbabel installed",
+                      file=sys.stderr)
+                outgpxname = None
         if os.path.exists(outgpxname):
             print("Saved GPX to", outgpxname)
         else:
@@ -158,6 +172,6 @@ if __name__ == '__main__':
     import os
     for filename in sys.argv[1:]:
         base = os.path.splitext(filename)[0]
-        read_fit_file(filename, outcsvname=base+".csv", outgpxname=base+".gpx")
+        export_fit_file(filename, outcsvname=base+".csv", outgpxname=base+".gpx")
 
 
