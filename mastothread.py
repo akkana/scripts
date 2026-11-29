@@ -102,6 +102,9 @@ class MastoThreadWin:
         # even though the hook example has args and kwargs.
         # self.downloader.hooks['response'] = self.response_hook
 
+        if not os.path.exists(CACHEDIR):
+            os.mkdir(CACHEDIR)
+
         # Make the UI
         self.root = tk.Tk()
         self.root.title("Mastothread")
@@ -147,7 +150,11 @@ class MastoThreadWin:
         scrollbar.pack(side="right", fill="y")
 
     def add_new_post(self, status, indent=0, bannercolors=None):
-        posttime = dateutil.parser.parse(status['created_at'])
+        # Sometimes created_at is already a datetime, sometimes a string
+        if isinstance(status['created_at'], datetime):
+            posttime = status['created_at']
+        else:
+            posttime = dateutil.parser.parse(status['created_at'])
 
         postframe = tk.Frame(self.scrollable_frame, bg=SFBACKGROUND,
                              padx=indent,
@@ -157,6 +164,7 @@ class MastoThreadWin:
         else:
             authorfg = 'black'
             authorbg = AUTHORBACKGROUND
+        print("Adding entry from", self.post_author(status))
         authorlabel = tk.Label(postframe, bg=authorbg, fg=authorfg,
                                font=('Sans 11 bold'),
                                anchor="w", justify=tk.LEFT,
@@ -175,11 +183,13 @@ class MastoThreadWin:
         # Add images, if any
         if status['media_attachments']:
             imgframe = tk.Frame(postframe)
+            print("  There are", len(status['media_attachments']), "images")
             for attachment in status['media_attachments']:
                 imgfilename = os.path.join(CACHEDIR,
                                            self.url_to_filename(
                                                attachment['preview_url']))
                 if os.path.exists(imgfilename):
+                    print(imgfilename, "already exists, adding it")
                     self.add_preview_image(imgfilename, imgframe)
                 else:
                     print("Requesting", attachment['preview_url'],
@@ -189,8 +199,7 @@ class MastoThreadWin:
                                             self.response_hook,
                                             imgframe=imgframe,
                                             imgfilename=imgfilename
-                                        )
-                                               })
+                                        )})
 
             imgframe.grid(row=2, column=0)
 
@@ -207,8 +216,8 @@ class MastoThreadWin:
         """
         num_old_entries = len(self.postframes)
         print("Number of old entries:", num_old_entries)
-        jsonfile = 'post.json'
-        if os.path.exists(jsonfile):
+        jsonfile = os.path.join(CACHEDIR, 'post%s.json' % self.root_status_id)
+        if False and os.path.exists(jsonfile):
             with open(jsonfile) as jfp:
                 print("Reading from", jsonfile)
                 root_status = json.load(jfp)
@@ -221,8 +230,8 @@ class MastoThreadWin:
                 json.dump(root_status, jfp, indent=4, default=str)
                 print("wrote to", jsonfile)
 
-        jsonfile = 'convo.json'
-        if os.path.exists(jsonfile):
+        jsonfile = os.path.join(CACHEDIR, 'convo%s.json' % self.root_status_id)
+        if False and os.path.exists(jsonfile):
             with open(jsonfile) as jfp:
                 print("Reading from", jsonfile)
                 conversation = json.load(jfp)
@@ -305,7 +314,7 @@ class MastoThreadWin:
                     self.add_new_post(tree[id].data,
                                       indent=30 * tree.depth(tree[id]),
                                       bannercolors=('purple', 'white'))
-            except Exception as e:
+            except RuntimeError as e:
                 print("Couldn't add_new_post for", id, "because:", e)
 
         print("Done adding items")
@@ -436,6 +445,9 @@ class MastoThreadWin:
 def Usage(exitcode=0):
     print("Usage: mastothread THREAD_ID")
     print()
+    print("The thread ID is the numeric ID tacked on at the end of the URL")
+    print("you see in the Mastodon link")
+    print()
     print("Requires ~/.config/mastothread including these two lines:")
     print("SERVER = https://your-server-url")
     print("ACCESS_TOKEN = your-access-token")
@@ -443,7 +455,7 @@ def Usage(exitcode=0):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) <= 1:
+    if len(sys.argv) <= 1 or sys.argv[1] == '-h' or sys.argv[1] == '--help':
         Usage()
 
     threadwin = MastoThreadWin(sys.argv[1])
