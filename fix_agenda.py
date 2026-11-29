@@ -44,7 +44,7 @@ VERBOSE = True
 # can't just strip off everything after the last dot because then
 # you lose the '2024'. Sigh!
 ORIG_EXTENSIONS = [ '.doc', '.docx', '.odt', '.html', '.htm',
-                    '.xls', '.xlsx', '.csv'
+                    '.xls', '.xlsx', '.pptx', '.csv'
                   ]
 
 # Remove extension: can't just use os.path.splitext
@@ -283,7 +283,8 @@ def fix_agenda(agenda_infile):
 
         # Now there's a guess for the original base and the matching html.
         print(f"    index {index} ({origfiles[index]}) ({origbases[index]})")
-        print(f"    htmlindex {htmlindex} ({htmlfiles[htmlindex]}), ")
+        if htmlfiles and htmlindex >= 0:
+            print(f"    htmlindex {htmlindex} ({htmlfiles[htmlindex]}), ")
 
         if htmlindex < 0 and em_text in guesses:
             try:
@@ -364,7 +365,7 @@ def fix_agenda(agenda_infile):
                 continue
 
         # Okay, the original file isn't HTML. Is it Word?
-        if ext == ".docx" or ext == ".doc":
+        if ext == ".docx" or ext == ".doc" or ext == '.pptx':
             infile = os.path.join(origdir, origfile)
             htmlfile = origbase + ".html"
             outfile = os.path.join(htmldir, htmlfile)
