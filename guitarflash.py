@@ -100,7 +100,7 @@ GUITAR_CHORDS = {
     "Esus2": "024400",
     "Esus4": "022200",
 
-    # "Slash" chords
+    # Some "slash" chords
     "G/B": [ "x20033", "x20003" ],
     "G6/B": "x20030",
     "D/F#": [ "200232", "2x023x" ],
@@ -110,7 +110,6 @@ GUITAR_CHORDS = {
     "C/B": "x22010",
     "Cadd2/B": "x20010",
     "A/E": "0x2220",
-    "D/A": "x00232",
     "F/A": "x03211",
     "F/G": "3x321x",   # Can move this one up and down the neck
     "A11/E": "000000",
@@ -122,7 +121,7 @@ GUITAR_CHORDS = {
     # "G/F": "1x0033",
     # "Am/F#": "2x2210",
 
-    # Various weirdo chords needed for trying to figure out Misalliance
+    # Various weirdo chords used when trying to figure out Misalliance
     "G#": "133211b1",
     "F#m7": "242222b2",
     "Ab7": "xx1112",
@@ -271,7 +270,7 @@ def fretboard_to_note(stringbase, fret):
 
 
 def chord_to_notes(chord_tab):
-    """Take notation like "xx0232" and turn it into a list of notes like E2.
+    """From "xx0232", return list of notes like ['D3', 'A3', 'D4', 'F#4']
        Use '' for strings that are muted ('x').
     """
     chord_notes = []
@@ -321,7 +320,7 @@ def display_note(note):
         print(line)
 
 
-LEGAL_FRET_CHARS = 'oO0xX0123456789-'
+LEGAL_FRET_CHARS = 'oO0xX0123456789abcde-'
 
 def is_fret_notation(ch):
     if len(ch) != 6:
@@ -381,23 +380,28 @@ def fret_notation_to_diagram(fret_notation):
     nut = " "
     for string in fret_notation:
         if string == "x":
-            nut = nut + " x"  # x means don't play this string
+            nut += " x"  # x means don't play this string
         else:
-            nut = nut + " _"
+            nut += " _"
     retstr = '%s\n' % nut
 
     frets_displayed = MIN_FRETS_DISPLAYED
     for ch in fret_notation[:6]:
-        if ch != 'x':
+        if ch not in 'xo0':
             try:
                 fretnum = int(ch, 16)
                 frets_displayed = max(frets_displayed, fretnum)
             except ValueError:
                 print("invalid character '%s' in '%s'" % (ch, fret_notation))
 
+    # If the number of frets displayed is just below the double-dot at 12,
+    # show the double-dot to make fingering easier.
+    if frets_displayed == 11:
+        frets_displayed = 12
+
     # Loop over the frets that need to be displayed, plus one
     # in case a note is just below one of the fret markers.
-    for fret_number in range(1, frets_displayed+2):
+    for fret_number in range(1, frets_displayed+1):
         # First, any dots at the side of the frets
         if fret_number == barre:
             retstr += ' ' + '\u25A0' * 11 + '\n'
@@ -422,7 +426,7 @@ def fret_notation_to_diagram(fret_notation):
                 # fret = fret + " \u25CF"
             else:
                 fret = fret + " |"
-        retstr += '%s\n' % fret
+        retstr = '%s%s\n' % (retstr, fret)
 
     return retstr
 
@@ -795,18 +799,21 @@ def test_chord_progressions():
 
 
 def chords_with_notes(notes):
-    """Notes is a string of letters like A, F etc.
+    """Notes is a string of letters like A,F,C# etc.
+       comma separated
     """
+    notes = [ strip_numbers(n).upper() for n in notes.split(',') ]
     matches = []
     for chord, fretboard in all_chords_iter():
         chordnotes_detail = chord_to_notes(fretboard)
+        chordnotes = [ strip_numbers(n) for n in chordnotes_detail ]
         # chordnotes is a list of strings like B2, D4 etc.
         # We only need to match the first note.
-        chordnotes = [ c[0].upper() if c else '' for c in chordnotes_detail ]
+        # chordnotes = [ c[0].upper() if c else '' for c in chordnotes_detail ]
         # print("Trying chord", chord, fretboard, "notes:", chordnotes)
         all_notes_in = True
         for note in notes:
-            if note.upper() not in chordnotes:
+            if note not in chordnotes:
                 all_notes_in = False
                 break
         if all_notes_in:
@@ -814,10 +821,8 @@ def chords_with_notes(notes):
 
     print("Chords with notes:", notes)
     for chord, fretboard, chordnotes_detail, chordnotes in matches:
-        print()
         print(chord, "    ", fretboard, "    ", chordnotes_detail)
-        print(fret_notation_to_diagram(fretboard).strip())
-        print("%2s%2s%2s%2s%2s%2s" % tuple(chordnotes))
+        print(fret_notation_to_diagram(fretboard))
 
 
 def random_c_song(num_chords=None, delaysec=2, structure=None):
@@ -951,7 +956,7 @@ if __name__ == '__main__':
                         "GUITARFLASH env variable or "
                         "XDG_CONFIG_HOME/guitarflash/*.conf")
     parser.add_argument("--notechords", action="store", default="",
-                        help="Print chords containing the given notes, e.g. CEG"),
+                        help="Print chords containing the given notes, e.g. C,E,G#, comma separated"),
     parser.add_argument('-s', "--show-chords", default=False,
                         action="store", nargs='?',
                         help="Just print the chord charts, no flashcards")
