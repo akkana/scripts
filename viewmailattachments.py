@@ -30,6 +30,8 @@ import email, mimetypes
 from email.parser import BytesParser
 from email.policy import default as default_policy
 import subprocess
+import tempfile
+from pathlib import Path
 from collections import OrderedDict   # for python < 3.7
 
 
@@ -194,6 +196,35 @@ def sanitize_filename(badstr):
         filename = filename[:half] + filename[-half:]
 
     return filename
+
+
+def convert_to_html(docpaths, outdir, timeout=None):
+    """Convert the input files to HTML using LibreOffice in headless mode.
+       Documents will be converted to filename.html in the given outdir.
+    """
+    if timeout is None:
+        timeout = 30 + 5 * len(docpaths)
+
+    # Private profile: isolated from any interactive LibreOffice.
+    # A fresh temp dir is safest (no lock conflicts between concurrent runs);
+    # a fixed dir like ~/.cache/myscript/lo_profile is faster because it
+    # skips the first-run initialization, but only one run can use it at a time.
+    with tempfile.TemporaryDirectory(prefix="lo_profile_") as profile:
+        cmd = ["soffice",
+               f"-env:UserInstallation={Path(profile).as_uri()}",
+               "--headless",
+               "--convert-to", "html", # "html:XHTML Writer File:UTF8",
+               "--outdir", outdir, *docpaths]
+        # New session so we can kill the whole process group on timeout
+        proc = mysubprocess.Popen(cmd, start_new_session=True)
+        try:
+            proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            raise
+        if proc.returncode != 0:
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
 
 
 def view_html_message(f, tmpdir):
@@ -396,6 +427,7 @@ def view_html_message(f, tmpdir):
         print("\n************************************\n")
 
     image_files = []
+    LO_files = []
     for sfid in subfiles:
         if DEBUG:
             print("\nPart:", subfiles[sfid][0])
@@ -429,10 +461,7 @@ def view_html_message(f, tmpdir):
             if (is_word or subtype ==
                 "vnd.openxmlformats-officedocument.wordprocessingml.document"
                 or subtype == "vnd.oasis.opendocument.text"):
-                mysubprocess.call(["unoconv", "-f", "html",
-                                      "-T", UNOCONV_STARTUP_TIME,
-                                      "-o", htmlfilename, partfile])
-                call_some_browser(htmlfilename)
+                LO_files.append(partfile)
                 continue
 
             # unoconv conversions from powerpoint to HTML drop all images.
@@ -459,6 +488,10 @@ def view_html_message(f, tmpdir):
                     call_some_browser(fileparts[0] + "-html.html")
                 else:
                     call_some_browser(partfile)
+    if LO_files:
+        convert_to_html(LO_files, tmpdir)
+        for f in LO_files:
+            call_some_browser(str(Path(f).with_suffix(".html")))
 
     if image_files:
         if IMAGE_VIEWER:
@@ -477,20 +510,24 @@ class mysubprocess:
     def call(arr):
         if DEBUG:
             print("\n========= Calling: %s" % str(arr))
-        subprocess.call(arr)
+        return subprocess.call(arr)
+
+    @staticmethod
+    def Popen(*args, **kwargs):
+        if DEBUG:
+            print("\n========= Popen:", args, kwargs)
+        return subprocess.Popen(*args, **kwargs)
 
     @staticmethod
     def call_bg(arr):
         if DEBUG:
             print("\n========= Calling in background: %s"
                   % str(arr))
-        subprocess.Popen(arr, shell=False,
+        return subprocess.Popen(arr, shell=False,
                          stdin=None, stdout=None, stderr=None)
 
 
 if __name__ == '__main__':
-    import tempfile
-
     tmpdir = tempfile.mkdtemp()
     if len(sys.argv) > 1:
         for f in sys.argv[1:]:
