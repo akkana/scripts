@@ -294,6 +294,8 @@ def build_upcoming_meetings_list():
     except Exception as e:
         print("ERROR: Couldn't fetch", MEETING_LIST_URL, ":",
               e, file=sys.stderr)
+        return
+
     parse_html_meeting_list(r.text)
 
     # Look at last month to get any new records that have been posted
