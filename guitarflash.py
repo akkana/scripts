@@ -29,10 +29,10 @@ except:
     print("pyfiglet isn't available: can't draw big chord names")
 
 try:
-    from termcolor import cprint
+    from rich import print as richprint
 except ModuleNotFoundError:
     try:
-        from rich import print as richprint
+        from termcolor import colored
     except ModuleNotFoundError:
         pass
 
@@ -396,6 +396,7 @@ def fret_notation_to_diagram(fret_notation):
 
     # If the number of frets displayed is just below the double-dot at 12,
     # show the double-dot to make fingering easier.
+    # print(f"{frets_displayed=}")
     if frets_displayed == 11:
         frets_displayed = 12
 
@@ -891,10 +892,12 @@ def print_colortext_truefalse(text, tf):
         color = 'green'
     else:
         color = 'red'
+    if 'rich' in sys.modules:
+        return richprint('[bold %s]%s' % (color, text),
+                         '[bold white on %s]%s' % (color, ' ' * (30-len(text))))
     if 'termcolor' in sys.modules:
-        return cprint(text, "white", "on_%s" % color)
-    elif 'rich' in sys.modules:
-        return richprint('[bold white on %s]%s' % (color, text))
+        return print(colored(text, color) + ' ' +
+                     colored(' ' * (30-len(text)), color, attrs=["reverse"]))
     else:
         return print(text)
 
@@ -941,7 +944,7 @@ if __name__ == '__main__':
                         help="Test the user on knowledge of chords.\n")
     parser.add_argument('-n', "--note_test", action="store_true",
                         help="Test the user on knowledge of individual notes\n"
-                        "Optionally, pass #strings and #frets")
+                        "Optionally, pass #strings and #frets, -n 2 12")
     parser.add_argument('-p', "--play", action="store_true",
                         help="Play the specified chords. "
                              "If -a is specified, play all known variants, "
