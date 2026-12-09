@@ -296,6 +296,9 @@ def build_upcoming_meetings_list():
               e, file=sys.stderr)
         return
 
+    if not r.text:
+        print("ERROR: no meetings found", file=sys.stderr)
+        return
     parse_html_meeting_list(r.text)
 
     # Look at last month to get any new records that have been posted
