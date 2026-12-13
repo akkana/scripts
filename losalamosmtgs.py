@@ -38,6 +38,7 @@ from math import isclose
 
 # Where to start: the public legistar meeting list
 MEETING_LIST_URL = "https://losalamos.legistar.com/Calendar.aspx"
+API_URL = 'https://webapi.legistar.com/v1/losalamos/'
 
 # The place where the RSS will be hosted. Must end with a slash.
 # The RSS file will be this/index.rss.
@@ -269,153 +270,90 @@ def build_upcoming_meetings_list():
     # Initialize MeetingRecords from the saved file.
     mtg_records.read_file()
 
-    # By default, the calendar page only shows the current month,
-    # even when there are meetings scheduled for next month.
-    # To see anything from the upcoming month you have to set cookies
-    # in the HTTP request.
-    # If you do that manually, here are the cookies it sets:
-    # Setting-69-ASP.meetingdetail_aspx.gridMain.SortExpression=Sequence ASC; Setting-69-Calendar Options=info|; Setting-69-Calendar Year=Next Month; Setting-69-Calendar Body=All; Setting-69-ASP.calendar_aspx.gridCalendar.SortExpression=MeetingStartDate DESC; ASP.NET_SessionId=tmk5pfksowfid2t3nqjmpvac; BIGipServerprod_insite_443=874644234.47873.0000
-    # but with any luck, 'Next Month' is the only one that's actually needed.
-    # This has to be done before reading the default page,
-    # to match the decreasing date order of the meetings on each month's page.
-    if now.day > 20:
-        cookiedict = { 'Setting-69-Calendar Year': 'Next Month' }
-        try:
-            r = requests.get(MEETING_LIST_URL, cookies=cookiedict)
-        except Exception as e:
-            print("ERROR: Couldn't fetch", MEETING_LIST_URL, ":",
-                  e, file=sys.stderr)
-        parse_html_meeting_list(r.text)
+    now = datetime.datetime.now()
+    future = now + datetime.timedelta(days=10)
+    # XXX The past date -- the earliest events to query --
+    # should be based on the date of the oldest incomplete record,
+    # for finding posted video, audio and minutes.
+    # Initially, just test with the future records:
+    past = now
 
-    # Get the meetings on the default (this month) page.
-    # These will be appended to the global list upcoming_meetings.
-    try:
-        r = requests.get(MEETING_LIST_URL, timeout=30)
-    except Exception as e:
-        print("ERROR: Couldn't fetch", MEETING_LIST_URL, ":",
-              e, file=sys.stderr)
+    # Build the JSON query for the Legistar API
+    # wget -O eventdate.json --user-agent='Mozilla/5.0' 'https://webapi.legistar.com/v1/losalamos/Events'
+    # https://webapi.legistar.com/v1/losalamos/Events?$filter=EventDate ge datetime'2026-12-11'&$orderby=EventDate
+    # $filter=EventDate ge datetime'2026-12-01' and EventDate lt datetime'2027-01-01'
+    # https://webapi.legistar.com/v1/{Client}/events?$filter=EventDate+ge+datetime%272014-09-01%27+and+E
+
+    url = f'{API_URL}/Events?$filter=EventDate+ge+datetime%27{past.strftime("%Y-%m-%d")}%27+and+EventDate+lt+datetime%27{future.strftime("%Y-%m-%d")}%27&$orderby=EventDate&EventItems=1'
+    # You're supposed to be able to limit what's fetched,
+    # but adding this didn't work for me:
+    # &select=EventId,EventBodyName,EventDate,EventTime,EventLocation,EventItems'
+
+    # The Legistar API refuses requests based on user agent.
+    # Because obviously anyone who uses a JSON API is going to be using
+    # it only from a browser. *eyeroll*
+    headers = { 'User-Agent': 'Mozilla/5.0' }
+
+    if False:
+        # For testing, use a local file rather than hitting the server every time
+        # with open('/tmp/legistar.json') as fp:
+        jsonout = json.load(fp)
+        print("Loaded from file")
+    else:
+        print("Fetching", url, file=sys.stderr)
+        response = requests.get(url, headers=headers)
+        jsonout = response.json()
+
+    if not jsonout:
+        print("Request returned nothing!", file=sys.stderr)
         return
 
-    if not r.text:
-        print("ERROR: no meetings found", file=sys.stderr)
+    if 'ExceptionMessage' in jsonout:
+        print("Error in request:", jsonout['ExceptionMessage'], file=sys.stderr)
         return
-    parse_html_meeting_list(r.text)
 
-    # Look at last month to get any new records that have been posted
-    cookiedict = { 'Setting-69-Calendar Year': 'Last Month' }
-    try:
-        r = requests.get(MEETING_LIST_URL, cookies=cookiedict)
-    except Exception as e:
-        print("ERROR: Couldn't fetch", MEETING_LIST_URL, ":",
-              e, file=sys.stderr)
-    parse_html_meeting_list(r.text)
+    # All that matters are are: EventDate EventTime EventBodyName EventLocation
+    # EventAgendaFile, EventInSiteURL (the agenda packet)
+    # and maybe eventually EventLastModifiedUtc
+    # For past events we'll want EventMinutesFile EventVideoPath EventMedia
 
-    # Now that all relevant months have been read,
-    # it's safe to save the records file.
-    mtg_records.save_file()
+    for event in jsonout:
+        event_date = datetime.datetime.strptime(event['EventDate'],
+                                                '%Y-%m-%dT%H:%M:%S')
+        # Despite seeming to have a time, it doesn't: time is always 00:00:00
+        event_time = datetime.datetime.strptime(event['EventTime'], '%H:%M %p')
+        # This will come out being 1900-01-01. Now combind them:
+        event_date.replace(hour=event_time.hour, minute=event_time.second)
 
-    # The meeting list is in date/time order, latest first.
-    # Better to list them in the other order, starting with
-    # meetings today, then meetings tomorrow, etc.
-    # That's why we couldn't just write meetings from the earlier loop.
-    # Could sort by keys, 'Meeting Date' and 'Meeting Time',
-    # but since it's already sorted, it's easier just to reverse.
-    upcoming_meetings.reverse()
+        mtg = {
+            'Name': event['EventBodyName'],
+            'Meeting Date': event_date.strftime('%m/%d/%Y'),
+            'Meeting Time': event['EventTime'],
+            'Meeting Location': event['EventLocation'],
+            'Agenda': event['EventAgendaFile'],
+            'Agenda Packet': event['EventInSiteURL'],
+            'cleanname': '%s-%s' % (event_date.strftime('%Y-%m-%d_%H'),
+                                    event['EventBodyName'].replace(' ', '')),
+            'lastmod': rssnow,
+            # Since this is a future event, there definitely aren't any of:
+            'Minutes': None,
+            'Video': None,
+            'Audio': None,
+        }
+        # GUID has based on the cleanname
+        mtg['GUID'] = '%s.%s' % (mtg['cleanname'], now.strftime('%Y%m%d-%H%M'))
 
-
-def parse_html_meeting_list(page_html):
-    """Parse the page listing meetings, which is HTML generated by pdftohtml.
-       Return a list of dictionaries for each meeting.
-    """
-    soup = BeautifulSoup(page_html, 'lxml')
-
-    # Remove a bunch of spurious tags
-    for badtag in [ "font", "span", "div" ]:
-        badtags = soup.find_all(badtag)
-        for tag in badtags:
-            tag.replace_with_children()
-
-    caltbl = soup.find("table",
-                       id="ctl00_ContentPlaceHolder1_gridCalendar_ctl00")
-
-    # The legend is in the thead
-    fieldnames = []
-    for i, field in enumerate(caltbl.thead.find_all("th")):
-        if field.text:
-            fieldnames.append(field.text.strip())
-        else:
-            fieldnames.append(str(i))
-
-    # Loop over meetings, rows in the table:
-    for row in caltbl.tbody.find_all("tr"):
-        mtg = {}
-        # Loop over columns describing this meeting:
-        for i, cell in enumerate(row.find_all("td")):
-            if fieldnames[i].startswith("Agenda"):
-                # If there's an Agenda URL, make it absolute.
-                a = cell.find("a")
-                href = a.get("href")
-                if href:
-                    mtg[fieldnames[i]] = urljoin(MEETING_LIST_URL, href)
-                else:
-                    mtg[fieldnames[i]] = None
-
-            elif fieldnames[i] == 'Meeting Location':
-                # The Location field has simple formatting
-                # such as <br>, so can't just take .text, alas.
-                mtg[fieldnames[i]] = ' '.join([str(c).strip()
-                                               for c in cell.contents]) \
-                                        .strip()
-
-            # The little calendar icon somehow comes out with a name of '2'.
-            # Skip it.
-            elif fieldnames[i] == '2' or not fieldnames[i]:
-                continue
-
-            # Minutes/Video/Audio: save the URL, if any, else None
-            # XXX Though the URL is actually meaningless and doesn't work,
-            # so consider changing this to not store it.
-            elif fieldnames[i] in MeetingRecords.RECORD_TYPES:
-                # print(mtg["Name"], "record type", fieldnames[i])
-                try:
-                    # Legistar uses \xa0 instead of spaces
-                    fieldtext = cell.text.replace('\u00a0', ' ').strip()
-                    assert fieldtext != "Not available"
-                    # print("Not not available")
-                    # In case they start playing other games with characters,
-                    # check the href too:
-                    href = a.get("href")
-                    hclass = a.get("class")
-                    # Real video links don't have a class, but
-                    # "Not available" has fake links with a class.
-                    if hclass:
-                        assert 'NotAvailable' not in hclass
-                        # But Legistar misspells it:
-                        assert 'NotAvailble' not in hclass
-                    # print("Real href")
-                    mtg[fieldnames[i]] = urljoin(MEETING_LIST_URL, href)
-                    # print("  Set link to", mtg[fieldnames[i]])
-                except AssertionError:
-                    mtg[fieldnames[i]] = None
-
-            # Most cells are simple and won't have any formatting.
-            # They are full of nbsps '\u00a0', though.
-            else:
-                val = cell.text.replace('\u00a0', ' ').strip()
-                # if fieldnames[i] == "Name":
-                #     print("--", val)
-                if val:
-                    mtg[fieldnames[i]] = val
-
-        mtg['cleanname'] = mtgdic_to_cleanname(mtg)
+        # Now the meeting is ready to save.
         mtg_records.add_meeting(mtg)
+        if event_date.date() >= today:
+            upcoming_meetings.append(mtg)
 
         # Now we have a good mtg dictionary.
         # If it's in the future, save it in upcoming_meetings;
         # if the past, save it in past_records if it has records.
         meetingdate = meeting_datetime(mtg).date()
-        if meetingdate >= today:
-            upcoming_meetings.append(mtg)
+
+    mtg_records.save_file()
 
 
 def meeting_datetime(mtg):
@@ -639,18 +577,32 @@ def html_agenda_pdftohtml(mtg, meetingtime, save_pdf_filename=None, url=None):
         agendaloc = mtg["Agenda"]
     if not save_pdf_filename:
         save_pdf_filename = "/tmp/tmpagenda.pdf"
+
     if agendaloc.lower().startswith('http') and ':' in agendaloc:
         try:
-            r = requests.get(agendaloc, timeout=30)
+            print("Trying to fetch:", agendaloc)
+            headers = { 'User-Agent': 'Mozilla/5.0' }
+            r = requests.get(agendaloc, headers=headers, timeout=30)
+            if not r.ok:
+                print("Fetching", agendaloc, "returned", r.status_code,
+                      file=sys.stderr)
+                raise(RuntimeError())
+            print("request.get returned", r, ", trying to save to",
+                  save_pdf_filename)
+            with open(save_pdf_filename, "wb") as pdf_fp:
+                pdf_fp.write(r.content)
+            print("Saved")
+            agendaloc = save_pdf_filename
         except Exception as e:
             print("ERROR: Couldn't fetch", agendaloc, ":",
                   e, file=sys.stderr)
+            if not os.path.exists(save_pdf_filename):
+                print("There's no old agenda in", save_pdf_filename,
+                      file=sys.stderr)
+                return None
 
-        with open(save_pdf_filename, "wb") as pdf_fp:
-            pdf_fp.write(r.content)
-        agendaloc = save_pdf_filename
     elif ':' in agendaloc:
-        print("Don't understand location", agendaloc, file=sys.stderr)
+        print("Don't understand non-HTTP URI", agendaloc, file=sys.stderr)
         return None
 
     htmlfile = save_pdf_filename + ".html"
@@ -1058,13 +1010,28 @@ def write_meeting_files(mtglist):
  ... <a href="{RSS_URL}index.rss">Los Alamos Meetings RSS2.0 Feed</a>.
 
 <p>
-<b>NEWS, August 2024:
- Los Alamos Meetings is now scraping Legal Notices from the LA Daily Post.</b>
+<b>NEWS, December 12 2026
+  Legistar recently changed something, perhaps related to the long nationwide
+  outage last week, which broke this service for a few more days
+  after the outage ended.
+  I think I have upcoming meetings mostly fixed now.
+  Meeting records should follow soon.
+<br><br>
+  Also, for those following the Legal Notices, the LA Daily Post has stopped
+  publishing legal notices online; they're now only available in the weekly
+  paper version of the LADP. This apparently contradicts the contract they
+  have with the county; the County Clerk's office was looking into it as of
+  November 19, but as of Dec 12, the notices are still not there.
+  If you miss the legal notices service, contact the County Clerk
+  and check on the status.
+</b>
+""", file=htmlfp)
+        """
 <br />
 Legal Notices are on a separate
 <a href="legal-notices.html">Legal Notices</a> page with their own
 <a href="legal-notices.rss">Legal Notices RSS Feed</a>.
-""", file=htmlfp)
+        """
 
         agendafile = None
         agenda_html = None
@@ -1131,18 +1098,19 @@ Legal Notices are on a separate
             print(cleanname, "has an agenda: fetching it")
             # XXX TEMPORARY: save the PDF filename, because sometimes
             # pdftohtml produces an HTML file with no content even
-            # though there's content in the PDF.
+            # though there's readable content in the PDF.
             pdfout = os.path.join(RSS_DIR, cleanname + ".pdf")
+            agenda_html = NO_AGENDA
             try:
                 agenda_html = agenda_to_html(mtg,
                                              meetingtime,
                                              save_pdf_filename=pdfout)
             except ReadTimeoutError:
-                print("Timed out on", agendaloc)
+                print("Timed out on", mtg["Agenda"])
                 agenda_html = NO_AGENDA
                 agendastatus = "timeout"
             except Exception as e:
-                print("Problem getting agenda", agendaloc, ":", e)
+                print("Problem getting agenda", mtg["Agenda"], ":", e)
                 agenda_html = NO_AGENDA
                 agendastatus = "error"
 
@@ -1317,39 +1285,17 @@ Legal Notices are on a separate
 </p>
 """
 
-            if mtg["Agenda Packets"]:
-                # The agenda packet links tend to have & in them
-                # and so need to be escaped with CDATA
-                if 'http' in mtg["Agenda Packets"]:
-                    desc += f"""<p><a href="{mtg["Agenda Packets"]}" target="_none">Agenda Packet</a></p>\n"""
+            if mtg["Agenda Packet"]:
+                if 'http' in mtg["Agenda Packet"]:
+                    desc += f"""<p><a href="{mtg["Agenda Packet"]}" target="_none">Agenda Packet</a></p>\n"""
                 else:
-                    desc = f"""<p>Agenda packet: {mtg["Agenda Packets"]}</p>\n"""
+                    desc = f"""<p>Agenda packet: {mtg["Agenda Packet"]}</p>\n"""
                 # XXX TODO:
-                # Fetch the PDF agenda packet;
-                # there are two inner tabs, Details and Reports
-                # under Details are links to the Attachments
-                # under Reports may be other links, e.g. Staff Report
-                # so try to fetch all of these links and show them
-                # The packet is, fortunately, HTML
-                # Packet:  https://losalamos.legistar.com/LegislationDetail.aspx?ID=6448866&GUID=37428716-C1EB-412C-9BA4-5DDE1ADCACF2&Options=&Search=
-                # Details: https://losalamos.legistar.com/LegislationDetail.aspx?ID=6448866&GUID=37428716-C1EB-412C-9BA4-5DDE1ADCACF2&Options=&Search=#
-                # Details: https://losalamos.legistar.com/LegislationDetail.aspx?ID=6448866&GUID=37428716-C1EB-412C-9BA4-5DDE1ADCACF2&Options=&Search=#
-                # But the links don't work without JS!
-                # There may be no way to get to them.
-                # Try using the dev tools network inspector to see what
-                # URL is actually followed clicking on each of those links.
-                # Details has cookie: Setting-69-Calendar Options=info|; Setting-69-Calendar Year=2023; Setting-69-Calendar Body=All; Setting-69-ASP.calendar_aspx.gridCalendar.SortExpression=MeetingStartDate DESC; Setting-69-ASP.meetingdetail_aspx.gridMain.SortExpression=Sequence ASC; Setting-69-ASP.legislationdetail_aspx.tabTop.TabIndex=1; ASP.NET_SessionId=up0olsdiy2cigdbhr1oi52jc; BIGipServerinsite.legistar.com_443=908198666.47873.0000
-                # Set-Cookie: Setting-69-ASP.legislationdetail_aspx.tabTop.TabIndex=0; expires=Sun, 12-Dec-2123 05:00:00 GMT; path=/; secure
-                # Reports has cookie: Setting-69-Calendar Options=info|; Setting-69-Calendar Year=2023; Setting-69-Calendar Body=All; Setting-69-ASP.calendar_aspx.gridCalendar.SortExpression=MeetingStartDate DESC; Setting-69-ASP.meetingdetail_aspx.gridMain.SortExpression=Sequence ASC; Setting-69-ASP.legislationdetail_aspx.tabTop.TabIndex=0; ASP.NET_SessionId=up0olsdiy2cigdbhr1oi52jc; BIGipServerinsite.legistar.com_443=908198666.47873.0000
-                # Set-Cookie: Setting-69-ASP.legislationdetail_aspx.tabTop.TabIndex=1; expires=Sun, 12-Dec-2123 05:00:00 GMT; path=/; secure
-
-                # The Set-Cookie legislationdetail_aspx.tabTop.TabIndex changes!
-
-            print("GUID will be", mtg['GUID'], "lastmod is", mtg['lastmod'])
+                # Fetch the PDF agenda packet
 
             # Add the item to the RSS
             print(rss_entry(title=f'{mtgtitle} {agenda_hdr}',
-                            desc=f'{mtgtitle} {agenda_hdr}',
+                            desc=desc,
                             guid=mtg['GUID'], url=link,
                             lastmod=mtg['lastmod']), file=rssfp)
 
@@ -1464,6 +1410,29 @@ but have no agenda yet""" % no_agenda_file, file=htmlfp)
                 os.unlink(os.path.join(RSS_DIR, f))
 
 
+def oldest_incomplete():
+    """Return the oldest meeting that doesn't have minutes audio, and video.
+    """
+    if not mtg_records:
+        print("No meeting records yet, can't find the oldest incomplete")
+        return None
+
+    oldest_date = today
+    oldest_inc_mtg = None
+    for rec in mtg_records.records_by_date():
+        print("rec:", rec)
+        if ('Minutes' not in rec or not rec['Minutes']
+            or 'Video' not in rec or not rec['Video']
+            or 'Audio' not in rec or not rec['Audio']):
+            recdate = datetime.datetime.strptime(rec['Meeting Date'],
+                                                 '%m/%d/%Y').date()
+            if recdate < oldest_date:
+                oldest_date = recdate
+                oldest_inc_mtg = rec
+
+    return oldest_inc_mtg
+
+
 def write_meeting_records_file():
     """Write one file holding all the meeting records we've seen,
        but only if there's something newer than the last known records.
@@ -1507,6 +1476,20 @@ def write_meeting_records_file():
         # There are no meeting records
         return "", None
 
+    # Find the oldest meeting that's still lacking records
+    incomplete = oldest_incomplete()
+    if incomplete:
+        lacking = []
+        for rectype in ['Minutes', 'Video', 'Audio']:
+            if not incomplete[rectype]:
+                lacking.append(rectype)
+            incomplete_str = """
+<p>The oldest meeting lacking records is %s on %s which lacks %s""" \
+                 % (incomplete['Name'], incomplete['Meeting Date'],
+                    ', '.join(lacking))
+        else:
+            incomplete_str = ""
+
     # Get the date the most recent records file was last written
     old_record_file = None
     try:
@@ -1527,7 +1510,8 @@ def write_meeting_records_file():
 
     if most_recent_date <= old_records_date:
         return f"""There shouldn't be anything new here;
-The most recent record is {old_records_datestr}""", old_record_file
+The most recent record is {old_record_file} on {old_records_datestr}
+{incomplete_str}"""
 
     # Okay, there are new records to display. Rewrite the records file.
     # Second pass through records.
@@ -1611,7 +1595,7 @@ then <i>Audio Download.</i>""",
 
         retstr = "<p>\nRecent records for:\n<ul>\n<li>" \
             + '\n<li>'.join(newrecords) \
-            + "\n</ul>"
+            + "\n</ul>" + incomplete_str
 
         return retstr, filename
 
