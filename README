@@ -143,6 +143,9 @@ check-monitors
     A shell script to probe for connected monitors and use xrandr to
     activate the right one. Obsoleted by monmon.py.
 
+chordswithnotes.py
+    A trivial pychord wrapper to print chords that include the given notes.
+
 cleanhtml.py
     Clean up HTML edited by gmail users -- remove font/color/style tags
     and such. Then prettyprint (somewhat -- add newlines, at least).
@@ -266,9 +269,10 @@ gquickbrowse:
     the X selection when you run it, it will use that as initial argument.
 
 guitarflash.py:
-    Play and display guitar chords, intended for a "flash cards" sort
-    of learning tool for beginning guitar students.
-    Uses command-line sox play to play chords and metronome ticks.
+    A tool for guitar learners. Display and play chords, offer "flash card"
+    games on chords and notes with optional metronome, compose a
+    random simple song.
+    Uses sox play to play chords.
 
 headerfooter.py:
     Take standalone HTML files and add customized headers and footers
@@ -343,9 +347,14 @@ legistarparse.py:
     An experiment in using pdfminer to parse legistar PDFs,
     for use with losalamosmtgs.py.
 
+losalamoslegals.py:
+    Get Los Alamos County legal notices, by various means, and make
+    them available via HTML and RSS.
+
 losalamosmtgs.py:
     Scrape the Los Alamos legistar page to find out about upcoming
-    county meetings and find out what's on their agendas.
+    county meetings and find out what's on their agendas,
+    producing HTML and RSS.
 
 louder:
     Increase alsa system volume by a small increment. Symlink it to

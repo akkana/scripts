@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en-US">
+<!--<![endif]-->
+<head>
+	<!-- Published by OpenCities, 1.38.1.0 -->
+
+    
+        
+    
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="theme-color" content="#FFFFFF"/>
+    <title>Proposed Ordinances  - Incorporated County of Los Alamos, NM</title>
+	<meta name="generator" content="OpenCities - https://granicus.com/product/opencities" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Using mobile-web-app-capable for now to enable full-screen experience on supported platforms -->
+    <!-- Note: This tag works mainly on Android Chrome. It does NOT enable full-screen mode on iOS Safari. -->
+    <!-- For iOS, the correct tag is: <meta name="apple-mobile-web-app-capable" content="yes"> -->
+    <!-- TODO: Monitor for updated meta tag standards from Apple or other browser vendors -->
+    <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="description" content=" Ordinance Notices NOTICE OF ADOPTION OF CODE ORDINANCE 02-352 STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS Notice is hereby given that the following Code Ordinance 02-352, was duly adopted and approved by the County Council of the Incorporated County of Los..." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances" />
+    <meta property="og:title" content="Proposed Ordinances" />
+    <meta property="og:description" content=" Ordinance Notices NOTICE OF ADOPTION OF CODE ORDINANCE 02-352 STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS Notice is hereby given that the following Code Ordinance 02-352, was duly adopted and approved by the County Council of the Incorporated County of Los..." />
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:title" content="Proposed Ordinances" />
+    <meta property="twitter:description" content=" Ordinance Notices NOTICE OF ADOPTION OF CODE ORDINANCE 02-352 STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS Notice is hereby given that the following Code Ordinance 02-352, was duly adopted and approved by the County Council of the Incorporated County of Los..." />
+    <meta name="google-site-verification" content="HpebMRc2fy01fHug57N-p9rdmYuuqAe0PZnRU2_NELA" />
+    <link rel="canonical" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances" />
+
+    
+    <link rel="icon" type="image/png" href="/files/ocfavicon/Public/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/files/ocfavicon/Public/favicon.svg" />
+<link rel="shortcut icon" href="/files/ocfavicon/Public/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/files/ocfavicon/Public/apple-touch-icon.png" />
+<link rel="manifest" href="/files/ocfavicon/Public/site.webmanifest" />
+    <script>
+        (function () {
+            if (window.__UNLOAD_LAZY_PATCH__) return;
+            window.__UNLOAD_LAZY_PATCH__ = true;
+
+            var supportsPageHide = ("onpagehide" in window);
+            var mappedType = supportsPageHide ? "pagehide" : "beforeunload";
+            var nativeAdd = window.addEventListener;
+            var nativeRemove = window.removeEventListener;
+            var unloadMap = null;
+            var patched = false;
+
+            function ensurePatched() {
+                if (patched) return;
+                unloadMap = new WeakMap();
+
+                window.addEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = function (evt) {
+                            if (supportsPageHide && evt.persisted) return;
+                            listener.call(this, evt);
+                        };
+                        unloadMap.set(listener, wrapped);
+                        return nativeAdd.call(this, mappedType, wrapped, options);
+                    }
+                    return nativeAdd.call(this, type, listener, options);
+                };
+
+                window.removeEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = unloadMap.get(listener);
+                        if (wrapped) {
+                            nativeRemove.call(this, mappedType, wrapped, options);
+                            unloadMap.delete(listener);
+                        }
+                        return;
+                    }
+                    return nativeRemove.call(this, type, listener, options);
+                };
+
+                var orig = null;
+                Object.defineProperty(window, "onunload", {
+                    configurable: true, enumerable: true,
+                    get: function () { return orig; },
+                    set: function (h) {
+                        orig = h;
+                        if (typeof h === "function") window.addEventListener("unload", h);
+                    }
+                });
+                patched = true;
+            }
+
+            window.addEventListener = function (type, listener, options) {
+                if (type === "unload") {
+                    ensurePatched();
+                    return window.addEventListener(type, listener, options);
+                }
+                return nativeAdd.call(this, type, listener, options);
+            };
+
+            window.removeEventListener = function (type, listener, options) {
+                if (type === "unload" && !patched) {
+                    return;
+                }
+                return nativeRemove.call(this, type, listener, options);
+            };
+
+            function patchTelerik() {
+                ensurePatched();
+                var ns = window.RadAjaxNamespace;
+                if (!ns || !ns.EventManager || !ns.EventManager.Add || ns.EventManager.__UnloadPatched) return;
+                var origAdd = ns.EventManager.Add;
+                ns.EventManager.Add = function (el, evtName, handler, clientId) {
+                    if (el === window && evtName === "unload") {
+                        return window.addEventListener("unload", handler);
+                    }
+                    return origAdd.call(this, el, evtName, handler, clientId);
+                };
+                ns.EventManager.__UnloadPatched = true;
+            }
+
+            if (window.RadAjaxNamespace)
+                patchTelerik();
+            else (window.requestIdleCallback || function (cb)
+            {
+                setTimeout(cb, 120);
+            })(patchTelerik);
+        })();
+    </script>
+    <!-- Preconnecting to Google Fonts servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Defer Roboto font loading to avoid render-blocking -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const robotoLink = document.createElement('link');
+            robotoLink.rel = 'stylesheet';
+            robotoLink.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap';
+            document.head.appendChild(robotoLink);
+        });
+    </script>
+
+    <style>
+        .gm-style, .gm-style * {
+            font-family: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+        }
+    </style>
+
+    <script>
+        document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, "js");
+    </script>
+    <link rel="stylesheet" href="https://use.typekit.net/khj4dxt.css">
+<link rel="stylesheet" href="https://use.typekit.net/pgw4kce.css">
+    
+        
+            <script type="text/javascript">
+                window.__oc_flags_ImprovedBreakpointEventHandling = true;
+            </script>
+            
+        
+    
+    
+    
+        <script type="text/javascript">
+            var __metaQueryBreakpoints = {
+                'sc-size-4': '(max-width: 480px)',
+                'sc-size-3': '(min-width: 480px) and (max-width: 768px)',
+                'sc-size-2': '(min-width: 768px) and (max-width: 992px)',
+                'sc-size-1': '(min-width: 992px)'
+            }
+
+            var __ocSizePoints = [
+                { min: 0, name: 'sc-size-4' },
+                { min: 480, name: 'sc-size-3' },
+                { min: 768, name: 'sc-size-2' },
+                { min: 992, name: 'sc-size-1' }
+            ];
+
+        </script>
+    
+
+    <!-- Framework Section -->
+    
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/jquery-3.7.1.min.js?seamlessts=639330949188765659" ><\/script>')</script>
+
+    <!--Google Maps API Loader – Improved Version to avoid Warning
+    This script loads the Google Maps JavaScript API using a dynamic and async method.
+    It replaces the old static <script> tag to avoid performance warnings from Google.
+
+    Dynamically creates the <script> tag with loading = async for better performance
+    Builds the API URL with required libraries(places, geometry, marker, geocoding)
+    Uses a Promise and callback(google.maps.__ib__) to confirm when the script is ready
+
+    It Avoids Google’s warning about direct script loading
+    Improves page load speed by loading the API asynchronously-->
+
+    
+        <script>
+            (function (root) {
+                root.OpenCities = root.OpenCities || {};
+                if (!root.OpenCities.GoogleMapsLoader) {
+                    root.OpenCities.GoogleMapsLoader = {
+                        _cbs: [],
+                        _ready: false,
+                        onReady: function (cb) {
+                            if (this._ready) { try { cb(); } catch (e) { console.error(e); } }
+                            else if (typeof cb === 'function') this._cbs.push(cb);
+                        },
+                        _fire: function () {
+                            if (this._ready) return;
+                            this._ready = true;
+                            var q = this._cbs.splice(0);
+                            for (var i = 0; i < q.length; i++) {
+                                try { q[i](); } catch (e) { console.error(e); }
+                            }
+                        }
+                    };
+                }
+            })(window);
+
+            (g => {
+                var h, a, k, p = "The Google Maps JavaScript API", c = "google", l = "importLibrary", q = "__ib__",
+                    m = document, b = window;
+                b = b[c] || (b[c] = {});
+                var d = b.maps || (b.maps = {}), r = new Set, e = new URLSearchParams,
+                    u = () => h || (h = new Promise(async (resolve, reject) => {
+                        a = m.createElement("script");
+                        e.set("libraries", [...r] + "");
+                        for (k in g) e.set(k.replace(/[A-Z]/g, t => "_" + t[0].toLowerCase()), g[k]);
+                        e.set("callback", c + ".maps." + q);
+                        a.src = "https://maps." + c + "apis.com/maps/api/js?" + e.toString();
+                        a.loading = "async";
+                        a.async = true;
+                        a.defer = true;
+                        d[q] = resolve;
+                        a.onerror = () => reject(Error(p + " could not load."));
+                        a.nonce = m.querySelector("script[nonce]")?.nonce || "";
+                        m.head.append(a);
+                    }));
+                if (d[l]) {
+                    console.warn(p + " only loads once. Ignoring duplicate load.");
+                } else {
+                    d[l] = (f, ...n) => (r.add(f), u().then(() => d[l](f, ...n)));
+                }
+            })({
+                key: "AIzaSyDDtRfIwyvjL7Xf896Wzn50aONx6Nrhl10",
+                v: "3.65"
+            });
+
+            (async () => {
+                try {
+                    if (!google?.maps?.importLibrary) return;
+
+                    if (!window.OpenCities.__mapsLibsPromise) {
+                        window.OpenCities.__mapsLibsPromise = Promise.all([
+                            google.maps.importLibrary('maps'),
+                            google.maps.importLibrary('places'),
+                            google.maps.importLibrary('geocoding'),
+                            google.maps.importLibrary('marker'),
+                            google.maps.importLibrary('geometry')
+                        ]);
+                    }
+                    await window.OpenCities.__mapsLibsPromise;
+
+                    if (window.OpenCities?.GoogleMapsLoader) {
+                        window.OpenCities.GoogleMapsLoader._fire();
+                    }
+                } catch (err) {
+                    console.error('Google Maps failed to initialise', err);
+                }
+            })();
+        </script>
+    
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/modernizr.custom.710f3bf.js?seamlessts=639330949188765659" defer></script>
+    
+    <!--// End Framework Section -->
+    <!-- OpenCities Section -->
+    <script>
+        var OpenCities = OpenCities || {};
+        OpenCities.Paths = {
+            SiteTemplate: '/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/',
+            ThemePath: '/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/'
+        };
+    </script>
+    <script src='/ocapi/a43c00a1-ffc4-43ea-ae4c-27bf773790cb/en-US/websitesettings.js'></script>
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/oc_head.js?applied=20261217040127"></script>
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/oc_grid.css~oc_style.css~oc_wizard_style.css~oc_main.css~oc_forms.css~oc_wizard.css~oc_wizard_menu.css~oc_main_s1.css~oc_wizard_s1.css~oc_wizard_menu_s1.css~oc_grid_s1.css~OcScriptCombine_Minify0?uniqueid=20261217040127" rel="stylesheet" type="text/css">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/client_style.css~client.css~client_menu.css~client_s1.css~client_menu_s1.css~client_forms.css~OcScriptCombine_Minify0?uniqueid=20261217040127" rel="stylesheet" type="text/css">
+    <script>
+(function (BackgroundSettings, $, undefined) {
+    BackgroundSettings.initialise = function () {
+        this.Application = {"CSSSelector":".content-outer-container","EnableFade":true,"MediaType":"image"};
+    };
+} (OpenCities.BackgroundSettings = OpenCities.BackgroundSettings || {}, jQuery));
+OpenCities.BackgroundSettings.initialise();
+</script>
+    
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/oc_print.css~client_print.css~OcScriptCombine_Minify0?uniqueid=20261217040127" rel="stylesheet" type="text/css" media="print">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<script src="/files/oc-templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/300/external_plugins.js~oc_form_helper.js~oc_main.js~plugins.js~oc_main_init.js~OcScriptCombine_Minify0?uniqueid=20261217040127" defer="true"></script>
+    <script src="https://api.repd.us/video-guide-embed/313.js" async crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    const moduleUrl = "https://gxa.granicus.com/chatbot/app/739f5e8f-41ea-3021-9806-94ccc7c0ba21";
+    fetch(moduleUrl)
+        .then(async (response) => {
+            const contentType = response.headers.get("Content-Type");
+            if (contentType && contentType.includes("application/javascript")) {
+                // Dynamically import the module
+                await import(moduleUrl);
+            } else {
+                // Not a JS module, likely an error JSON
+                const errorData = await response.json();
+                console.error(`Failed to load script: ${errorData.error}`);
+            }
+        })
+        .catch((err) => {
+            console.error("Network or script error:", err);
+        });
+</script>
+    
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="DYTCK-JM9C8-ED4EP-C3GGK-Z575H",function(){function e(){if(!r){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.appendChild(e),r=!0}}function t(e){r=!0;var n,t,a,i,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",i=(a.frameElement||a).style,i.width=0,i.height=0,i.border=0,i.display="none",o.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void 0;",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=14,window.BOOMR.url=n+"DYTCK-JM9C8-ED4EP-C3GGK-Z575H";var i=document.currentScript||document.getElementsByTagName("script")[0],o=i.parentNode,r=!1,d=document.createElement("link");if(d.relList&&"function"==typeof d.relList.supports&&d.relList.supports("preload")&&"as"in d)window.BOOMR.snippetMethod="p",d.href=window.BOOMR.url,d.rel="preload",d.as="script",d.addEventListener("load",e),d.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!r)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.appendChild(d);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="vq5qcoaxyqcne2zeqcja-f-ce3fd47f3-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,o={"ak.v":"41","ak.cp":"1700627","ak.ai":parseInt("1075935",10),"ak.ol":"0","ak.cr":139,"ak.ipv":4,"ak.proto":"h3","ak.rid":"1270f5ec","ak.r":50406,"ak.a2":n,"ak.m":"dscb","ak.n":"essl","ak.cport":35011,"ak.gh":"23.55.177.226","ak.quicv":"0x00000001","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797554322","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==jK3wJDHfGgAThQY7zcwgh9p0o5kDfVRd63VgJ25UfYqpQWb56p9Zd7kkqBZ7+nX9ZXOPLLqwYKtG7WbEFUW8GhtM1ra7EcnECWMKmAiToxwKNEk7/bRP82Ahp5W/w70xHxU4TJRHF3oiCw8uGZZSX7nYUOj7Tb8dvqG460ZQy2csq+CYvGGNYsrIZeZxbrThtIhtztLwBVwuxjTGtqSJTUWelPXtAfNouV7KZt2N88Pf57FHFZMcnv+hibYyOXtJ0AQOdGPtuysjuasPGajT+4rNN/1rXGDbhxIvAYVSm8xGcli0EOMhNFpnlZ4fboKPvVeuTv51HUVoUqJJBbj4nZJCImXcuHqjkHlvvo8la7vstqvNzM8aCFj+eXBfAlhTD35+28c1Gf2qJj9DfYCXDVI6S21yRPpA0qVql7iwGCs=","ak.pv":"390","ak.dpoabenc":"","ak.tf":i};if(""!==t)o["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))o["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(o)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:o,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body class="body layout-modern  site-search-always-visble header-full-width content-type-oc-general content-template-oc-full-width group-template-oc-full-width-with-default-header page-name-proposed-ordinances page-sequence-2 page-depth-4 page-section-5 website-type-primary device-desktop " id="body-top">
+    <div id="skip-to-content-container">
+        <a href="#main-content" class="visuallyhidden focusable" id="skip-to-content-link">Skip to main content</a>
+    </div>
+    <script>
+        // OCNOW-11988 (Cursor): Proactively focus skip link when returning from browser chrome.
+        // Must run inline (not deferred oc_main.js) so focus is intercepted before NVDA speaks footer.
+        (function () {
+            var awaitingReentry = false;
+            var inertSupported = 'inert' in HTMLElement.prototype;
+
+            function isExplicitlyOutsideDocument(node) {
+                return node != null && !document.documentElement.contains(node);
+            }
+
+            function getSkipContainer() {
+                return document.getElementById('skip-to-content-container');
+            }
+
+            function getSkipLink() {
+                return document.getElementById('skip-to-content-link');
+            }
+
+            function applyGuard() {
+                awaitingReentry = true;
+                if (!inertSupported) {
+                    return;
+                }
+                var skipContainer = getSkipContainer();
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    if (children[i] !== skipContainer) {
+                        children[i].setAttribute('inert', '');
+                    }
+                }
+            }
+
+            function clearGuard() {
+                awaitingReentry = false;
+                if (!inertSupported) {
+                    return;
+                }
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    children[i].removeAttribute('inert');
+                }
+            }
+
+            function isSkipLinkElement(target) {
+                if (!target) {
+                    return false;
+                }
+                var skipContainer = getSkipContainer();
+                return target.id === 'skip-to-content-link' ||
+                    (skipContainer && skipContainer.contains(target));
+            }
+
+            function focusSkipLink() {
+                var skipLink = getSkipLink();
+                if (!skipLink) {
+                    return;
+                }
+                if (window.scrollY > 0) {
+                    window.scrollTo(0, 0);
+                }
+                skipLink.focus({ preventScroll: true });
+            }
+
+            function scheduleGuardIfDocumentLostFocus() {
+                window.setTimeout(function () {
+                    if (!document.hasFocus()) {
+                        applyGuard();
+                    }
+                }, 0);
+            }
+
+            document.addEventListener('focusout', function (e) {
+                if (isExplicitlyOutsideDocument(e.relatedTarget)) {
+                    applyGuard();
+                }
+            }, true);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Tab') {
+                    scheduleGuardIfDocumentLostFocus();
+                } else if (e.key === 'F6' || (e.key === 'l' && e.ctrlKey)) {
+                    scheduleGuardIfDocumentLostFocus();
+                }
+            }, true);
+
+            window.addEventListener('focus', function () {
+                if (!awaitingReentry) {
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+            }, true);
+
+            document.addEventListener('focusin', function (e) {
+                var reentryFromChrome = awaitingReentry || isExplicitlyOutsideDocument(e.relatedTarget);
+                if (!reentryFromChrome) {
+                    return;
+                }
+                if (isSkipLinkElement(e.target)) {
+                    clearGuard();
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+                clearGuard();
+            }, true);
+        })();
+    </script>
+    <form name="mainForm" method="post" action="/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances" id="mainForm">
+<div>
+<input type="hidden" name="ctl04_seamless_script_manager_TSM" id="ctl04_seamless_script_manager_TSM" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__SEAMLESSVIEWSTATE" id="__SEAMLESSVIEWSTATE" value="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" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['mainForm'];
+if (!theForm) {
+    theForm = document.mainForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZEwxevNHYVPiVa1Imd_CfwV7Ab8FE1aS0qMo2VVt5LKJo2QwSrlAqlF7-BPzzVxibA2&amp;t=639319849590353778" type="text/javascript"></script>
+
+
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl04_seamless_script_manager_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bSystem.Web.Extensions%2c+Version%3d4.0.0.0%2c+Culture%3dneutral%2c+PublicKeyToken%3d31bf3856ad364e35%3aen-GB%3a5be0f87d-5de1-47e7-ad47-5024518166a0%3aea597d4b%3ab25378d2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=aR3HkSWfqBgdpbeizQT4l4zutKfjED9cdqBEksXAehj3o76rqWXXNZphyjto5Rx2m2hX_UOTFYRgss0y-V7fuF57ZgJJBncBEshCXqtjRvNnF6reG8G_q8HZIN9-S076CxQnqMbvFmOUB6O7Obb0ZPIWjNpx05v7tNux1-MZ7RlvA69aLIOKjogsa_56JojupztYV09J7eHMTA0olF1-naytudS2JT5up33oyfHh3m7ftt7yA0FuJp1OIhy6V6g7CD2MYVSI1VXUHhYmv3G9vMZBeUXwPDAd3jYOSuD_XmgKc09AkTnoQKch1Jts21XRpKh1_wW3y2BNa7oCxp_8wf-TgKAy0LE_Bm4uPaarNrKQveSD-1nauAADpZsqvujwgk0AGvuoy1_BQo0kZeLjw-GUQ_U8IHnjD2t1P9HRCsK9Wo6AjzA11fZuV0_xs6qV0" type="text/javascript"></script>
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl04_seamless_script_manager_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bOpenCities.CustomControls%3aen-GB%3af97714c8-19f6-43a7-aa7b-897791a075ff%3a8e1d32bf" type="text/javascript"></script>
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl04$seamless_script_manager', 'mainForm', [], [], [], 90, '');
+//]]>
+</script>
+
+<script type="text/javascript">
+    try{
+        function SeamlessEndRequestHandler(sender, args) {
+            try {
+                var dataItems = args.get_dataItems();
+                if(dataItems.ctl04_seamless_script_manager)
+                    document.getElementById('__SEAMLESSVIEWSTATE').value = dataItems.ctl04_seamless_script_manager;
+            }
+            catch (e) { }
+        }
+
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(SeamlessEndRequestHandler);
+    }
+    catch (e) { }
+</script>
+
+    <div class="unsupported-browser-warning js-element"></div>
+    
+    <div hidden>
+        <span id="new-window-0">opens in new tab or window </span>
+    </div>
+    <div class="overlay-container"></div>
+    
+    <div class="background-container">
+        <div class="page-container">
+            <!-- OC Layout Element GROUP TEMPLATE -->
+            <!--groupTemplateStart--><header><div class="print-header-outer-container print-element">
+<img src="/files/templates/00000000-0000-0000-0000-000000000000/b383ba09-6661-400a-bb0e-f6c41419403a/v/299/LAC_Logo_Color_StraplineH.png" alt="Official site of Los Alamos County, NM - Logo" />
+</div>
+            <div class="toolbar-outer-container">
+  <div class="toolbar-inner-container clearfix">
+    <div class="toolbar-item toolbar-language notranslate toolbar-display-dropdown"><div class="no-js-element">
+		  <ul>
+		    <li id="toolbar-language-option-en-us-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=en-US" class="lang-item lang-en-us" data-translate-to="en-us" lang="en-US">English (United States)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-es-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-zh-cn-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=zh-CN" class="lang-item lang-zh-cn" data-translate-to="zh-cn" lang="en">Chinese (Simplified)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-fr-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=fr" class="lang-item lang-fr" data-translate-to="fr" lang="en">French<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-de-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=de" class="lang-item lang-de" data-translate-to="de" lang="en">German<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-ja-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ja" class="lang-item lang-ja" data-translate-to="ja" lang="en">Japanese<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-ko-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ko" class="lang-item lang-ko" data-translate-to="ko" lang="en">Korean<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-ru-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ru" class="lang-item lang-ru" data-translate-to="ru" lang="en">Russian<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-vi-noscript"><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=vi" class="lang-item lang-vi" data-translate-to="vi" lang="en">Vietnamese<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+          </ul>
+		</div>
+	<button type="button" role="combobox" aria-controls="toolbar-language-drop-down" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="none" aria-labelledby="toolbar-language-label" class="toolbar-button toolbar-button-language js-element">  
+        <span class="toolbar-language-globe-icon" aria-hidden="true"></span>
+        <span id="toolbar-language-label" class="current-language">
+            Select a language to translate to
+		</span>
+		<i aria-hidden="true"></i>
+	</button>
+	<div id="toolbar-language-drop-down" role="listbox" aria-label="Available languages" class="toolbar-drop-down toolbar-language-drop-down js-element clearfix">
+		<ul role="group">
+		    <li role="presentation"><a id="toolbar-language-option-en-us" role="option" aria-selected="true" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=en-US" class="lang-item lang-en-us" data-translate-to="en-us" lang="en-US">English (United States)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-es" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-zh-cn" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=zh-CN" class="lang-item lang-zh-cn" data-translate-to="zh-cn" lang="en">Chinese (Simplified)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-fr" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=fr" class="lang-item lang-fr" data-translate-to="fr" lang="en">French<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-de" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=de" class="lang-item lang-de" data-translate-to="de" lang="en">German<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-ja" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ja" class="lang-item lang-ja" data-translate-to="ja" lang="en">Japanese<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-ko" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ko" class="lang-item lang-ko" data-translate-to="ko" lang="en">Korean<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-ru" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=ru" class="lang-item lang-ru" data-translate-to="ru" lang="en">Russian<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-vi" role="option" aria-selected="false" href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses/Proposed-Ordinances?oc_lang=vi" class="lang-item lang-vi" data-translate-to="vi" lang="en">Vietnamese<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+        </ul>
+	</div></div>
+  </div>
+</div>
+            <div class="header-outer-container">
+    <div class="header-container header-layout-3  clearfix">
+			<div class="header-site-logo">
+				<a href="https://www.losalamosnm.gov/Home" lang="en-US" aria-label="Official site of Los Alamos County, NM - Home - Logo">
+				</a>
+			</div>
+      
+		    <div class="mobile-search-btn js-element">
+		        <button><i aria-hidden="true"></i><span class="mobile-search-btn-text"><span class="visuallyhidden">Open </span>Search</span></button>
+		    </div>
+		    <div class="header-website-settings">
+                <button id="btn-mob-nav" type="button" aria-expanded="false" aria-controls="nav">
+                    <i aria-hidden="true"></i><span class="side-menu-btn-text">Menu</span>
+                </button>
+        	</div>
+          <div class="navigation-outer-container">
+	<div id="nav" role="navigation" class="navigation-container  navigation-container-option-7" data-menu-type="horizontal" aria-label="primary">
+        <div class="grid">
+            <div class="col-xs-12">              
+                <ul class="sf-menu" id="sc-main-menu"><li class="nav-section-quarters-1   first-item nav-item-seq-1">
+<a href="https://www.losalamosnm.gov/Community" class="nav-level-1 nav-has-children"  target="">
+	<i class="item-icon" aria-hidden="true"></i><span class="item-text">Community</span>
+</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-1">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-1">
+
+          
+            <li class=" "><a  href="https://www.losalamosnm.gov/Community/Alerts-current-conditions" class=""  target="">Alerts & current conditions</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Accessible-Los-Alamos" class="nav-has-children"  target="">Accessible Los Alamos</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-2"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-2">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Accessible-Los-Alamos/ADA-Paratransit-Service"  target="">ADA Paratransit Service</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Business-event-directory" class=""  target="_self">Business & event directory</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Community-health" class="nav-has-children"  target="">Community health</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-4"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-4">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Comprehensive-Health-Plan"  target="">Comprehensive Health Plan</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Cooling-Stations"  target="">Cooling Stations</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Emergency-Management"  target="">Emergency Management</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/DWI-Program"  target="">DWI Program</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Health-Related-Contracts"  target="">Health Related Contracts</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Narcan"  target="">Lifesaving Narcan</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Social-Services-Resources"  target="">Healthcare, Financial, Housing, Food and Legal Resources</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Wastewater-Monitoring"  target="">Wastewater Monitoring</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Community-health/Register-for-medical-equipment-alerts"  target="_self">Register for medical equipment alerts</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Events" class=""  target="">Events</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos" class="nav-has-children"  target="">Give a Shift: Sustainable Los Alamos</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-6"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-6">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Renewable-Energy-Electrification"  target="">Renewable Energy & Electrification</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Walk-Bike-Ride-the-bus"  target="">Walk. Bike. Ride the bus</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Conserve-water"  target="">Conserve water</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Reduce-reuse-recycle"  target="">Reduce. Reuse. Recycle.</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Keep-food-out-of-landfills"  target="">Keep food out of landfills</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Care-for-the-planet"  target="">Care for the planet</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Give-a-Shift-Sustainable-Los-Alamos/Goals-to-sustainability"  target="">Goals to sustainability</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Have-your-say-Los-Alamos" class="nav-has-children"  target="">Have your say, Los Alamos</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-7"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-7">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Have-your-say-Los-Alamos/Report-an-issue"  target="">Report an issue</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Housing" class="nav-has-children"  target="">Housing</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-8"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-8">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Housing/Homeowner-and-buyer-resources"  target="">Homeowner and buyer resources</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Housing/Renters"  target="">Renters</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Housing/Housing-development"  target="">Housing development</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Housing/Housing-plans-and-data"  target="">Housing plans and data</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Learn" class="nav-has-children"  target="">Learn</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-9"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-9">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Learn/Los-Alamos-history"  target="">Los Alamos history</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Learn/Museums-visitor-centers"  target="">Museums & visitor centers</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Learn/Natural-environment"  target="">Natural environment</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Learn/Safety-topics"  target="">Safety topics</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Library" class=""  target="_blank">Library</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/News-media" class="nav-has-children"  target="">News & media</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-11"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-11">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/News-media/Image-galleries"  target="">Image galleries</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/News-media/2026-General-Election-Day-Information"  target="">2026 General Election Day Information</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/News-media/Picnic-Grounds-at-North-Mesa-Parks-Recreation-Board-Meeting"  target="">Picnic Grounds at North Mesa Parks & Recreation Board Meeting</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Parks-and-Recreation" class="nav-has-children"  target="">Parks and Recreation</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-12"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-12">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Perry-Weather-Los-Alamos-County"  target="">Perry Weather Storm Alert System</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Parks"  target="">Parks</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Open-Space-Trails"  target="">Open Space & Trails</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Recreation"  target="">Recreation</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Parks-Open-Space-Projects"  target="">Parks & Open Space Projects</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Community/Projects" class="nav-has-children"  target="">Projects</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-13"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-13">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Community/Projects/Projects-completed"  target="">Projects completed</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Projects/Projects-on-hold-or-cancelled"  target="">Projects on hold or cancelled</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Community/Projects/Projects-coming-up"  target="">Projects coming up</a></li></ul></li></ul></li>
+          
+            <li class="nav-section-quarters-1   nav-item-seq-2">
+<a href="https://www.losalamosnm.gov/Business" class="nav-level-1 nav-has-children"  target="">Business</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-2">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-2">
+
+          
+            <li class=" "><a  href="https://www.losalamosnm.gov/Business/Apply-for-a-permit" class="nav-has-children"  target="">Apply for a permit</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-1"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-1">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Permits-Apply-and-Pay-Online-Citizen-Self-Service-Portal"  target="">Permits - Apply and Pay Online Citizen Self-Service Portal</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Solar-Power-Installation"  target="">Solar Power Installation</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Add-or-Modify-Utility-Services"  target="">Add, Upgrade or Modify Utility Services</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Residential-Building-Permit"  target="">Apply for a Residential Building Permit</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Recreation-Permits"  target="">Recreation Permits</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Traffic-Streets-Permits"  target="">Traffic & Streets Permits</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Historic-Preservation-and-Designation-Application"  target="">Historic Preservation and Designation Application</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Lemon-Lot-Permits"  target="">Lemon Lots Permits</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Apply-for-a-permit/Overpass-Banner-Permits"  target="">Overpass Banner Permits</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Bid-on-County-projects" class="nav-has-children"  target="">Bid on County projects</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-2"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-2">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Business/Bid-on-County-projects/Open-opportunities"  target="_blank">Open opportunities</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Bid-on-County-projects/Past-opportunities"  target="_blank">Past opportunities</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Business/Bid-on-County-projects/Register-on-Euna-Procurement-a.k.a.-Bonfire"  target="">Register on Euna Procurement (Bonfire)</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Business-event-directory" class=""  target="">Business & event directory</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Business-Licenses-and-Registrations" class=""  target="_self">Business Licenses and Registrations</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Development-Information-Handbook" class=""  target="">Development Information for Los Alamos County</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Business-License-FAQs" class=""  target="">Business License FAQs</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Business-Outreach-Resources" class=""  target="_self">Business Outreach & Resources</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Business/Los-Alamos-County-Food-Truck-Permits" class=""  target="">Food Truck Permits</a></li></ul></li>
+          
+            <li class="nav-section-quarters-2   nav-item-seq-3">
+<a href="https://www.losalamosnm.gov/Visit" class="nav-level-1 "  target="_self">Visit</a>
+</li>
+          
+            <li class="nav-section-quarters-2 nav-active-path  nav-item-seq-4">
+<a href="https://www.losalamosnm.gov/Government" class="nav-level-1 nav-has-children"  target="">Government</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-4">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-4">
+
+          
+            <li class=" "><a  href="https://www.losalamosnm.gov/Government/Performance-metrics" class="nav-has-children"  target="">Performance metrics</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-1"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-1">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/Performance-metrics/Economic-Vitality"  target="">Economic Vitality</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Performance-metrics/Quality-of-Life"  target="">Quality of Life</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Performance-metrics/Environmental-Stewardship"  target="">Environmental Stewardship</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Performance-metrics/Quality-Governance"  target="">Quality Governance</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Performance-metrics/Operational-Excellence"  target="">Operational Excellence</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/County-Council" class="nav-has-children"  target="">County Council</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-2"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-2">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Council/eComment-tool"  target="">eComment tool</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Council/Town-Halls"  target="">Town Halls</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/County-Jobs" class="nav-has-children"  target="">County Jobs</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-3"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-3">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Jobs/Jobs-View-and-Apply"  target="">Jobs - View & Apply</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Jobs/Salary-Plan"  target="">Salary Plan</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/County-Managers-Office/Human-Resources/County-Jobs/Benefits"  target="">Benefits</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Jobs/Frequently-Asked-Questions"  target="">Frequently Asked Questions (FAQs)</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Jobs/Tips-for-Applying"  target="">Tips for Applying</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/County-Jobs/Join-Us"  target="">Join Us!</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Meetings" class=""  target="">Meetings</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Boards-commissions" class="nav-has-children"  target="">Boards & commissions</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-5"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-5">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/Boards-commissions/The-Role-of-Boards-and-Commissions"  target="">The Role of Boards and Commissions</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Boards-commissions/Boards-Commissions-Calendar"  target="">Boards & Commissions Calendar</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Boards-commissions/Inclusivity-Task-Force"  target="">Inclusivity Task Force</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Departments-offices" class="nav-has-children"  target="">Departments & offices</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-6"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-6">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Administrative-Services-Department"  target="">Administrative Services Department</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Assessor-Office"  target="">Assessor's Office</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Community-Development-Department"  target="">Community Development Department</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Community-Services-Department"  target="">Community Services Department</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/County-Attorney"  target="">County Attorney</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/County-Clerk"  target="">County Clerk</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/County-Managers-Office"  target="">County Manager's Office</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Department-of-Public-Utilities"  target="">Department of Public Utilities (DPU)</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Fire-Department"  target="">Fire Department</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Municipal-Court"  target="">Municipal Court</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Police-Department"  target="">Los Alamos Police Department</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Probate-Court"  target="">Probate Court</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Departments-offices/Public-Works-Department"  target="">Public Works Department</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Elected-officials" class=""  target="">Elected officials</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County" class="nav-has-children"  target="">Transparent Los Alamos County</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-8"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-8">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/About-Los-Alamos"  target="">About Los Alamos</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/ElectionInformation"  target="_self">Election Information</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/Financial-Transparency-Open-Books"  target="">Financial Transparency - Open Books</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/County-Managers-2024-Annual-Report"  target="">County Manager's 2024 Annual Report</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/Plans-Studies-Reports"  target="">Guiding County Plans, Studies, Surveys and Reports</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/Performance-Metrics-Dashboard"  target="_self">Performance Metrics Dashboard</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Initiatives" class="nav-has-children"  target="">Initiatives</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-9"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-9">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Government/Initiatives/Sustainability-and-Conservation-Initiatives"  target="">Sustainability and Conservation Initiatives</a></li></ul></li><li class="nav-active-path "><a  href="https://www.losalamosnm.gov/Government/Municipal-Codes" class="nav-has-children"  target="">Municipal Codes</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-10"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-10">
+          
+            <li  class="nav-active-path "><a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses"  target="">Ordinances, Resolutions, & Liquor Licenses</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Government/Staff-directory" class=""  target="">Staff directory</a></li></ul></li>
+          
+            <li class="nav-section-quarters-3   nav-item-seq-5">
+<a href="https://www.losalamosnm.gov/Services" class="nav-level-1 nav-has-children"  target="">Services</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-5">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-5">
+
+          
+            <li class=" "><a  href="https://www.losalamosnm.gov/Services/Animal-Control" class=""  target="">Animal Control</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Animal-Shelter" class=""  target="">Animal Shelter</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Los-Alamos-Airport" class="nav-has-children"  target="">Los Alamos Airport</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-3"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-3">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Los-Alamos-Airport/Drone-Flight-Form"  target="">Drone Flight Form</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Atomic-City-Transit" class="nav-has-children"  target="">Atomic City Transit</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-4"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-4">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/FAQs"  target="">FAQs</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/About-ACT"  target="">Atomic City Transit - About Us</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/Non-Discrimination-Notice"  target="">Non-Discrimination Notice</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/Transit-Updated-Plan"  target="">Transit Updated Plan</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/Accessibility"  target="">Accessibility</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/ACT-MyRide-Assist-Program"  target="">ACT MyRide Assist Program</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/Routes-Schedules"  target="">Routes & Schedules</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/Regional-Services"  target="">Regional Services</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Atomic-City-Transit/ACT-MyRide"  target="">ACT MyRide</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Cemetery" class=""  target="_self">Guaje Pines Cemetery</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Fingerprinting-Services-Los-Alamos-NM" class=""  target="">Fingerprinting</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Inmate-Visitation" class=""  target="">Inmate Visitation - Los Alamos Detention Center</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Lost-and-Found" class=""  target="">Lost and Found</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Make-a-Payment" class="nav-has-children"  target="">Make a Payment</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-9"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-9">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Property-Tax-Payment"  target="">Property Tax Payment</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Utility-Payment-Options"  target="">Utility Payment Options</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Municipal-Court-Payments"  target="">Municipal Court Payments</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Traffic-Citation-Payment"  target="">Traffic Citation Payment</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Pay-Your-Building-Permit-andor-Business-License-Invoice"  target="">Pay Your Building Permit and/or Business License Invoice</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Make-a-Payment/Pay-Library-Fees"  target="">Pay Library Fees</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Property-and-Taxes" class="nav-has-children"  target="">Property and Taxes</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-10"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-10">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Property-and-Taxes/Assessor"  target="">Assessor's Office</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Property-and-Taxes/GIS-Property-Search"  target="">GIS Property Search</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Property-and-Taxes/GIS-and-Maps"  target="">GIS and Maps</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Public-Utilities" class="nav-has-children"  target="">Public Utilities</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-11"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-11">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/My-Utilities-Account"  target="">Manage My Utilities Account</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees"  target="">Rates and fees</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/Utility-Payment-Options"  target="_self">Utility Payment Options</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/Conserve-and-Reduce"  target="">Conserve, Reduce, Save</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/Bill-Inserts"  target="">Bill Inserts</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Public-Utilities/Los-Alamos-NOW-app"  target="">Los Alamos NOW app</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/My-Commute" class=""  target="">My Commute</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Trash-and-Recycling" class="nav-has-children"  target="">Trash and Recycling</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-13"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-13">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Residential-Trash-and-Recycling"  target="">Residential Trash and Recycling</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Commercial-Trash-and-Recycling"  target="">Commercial Trash and Recycling</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Transfer-Station-Services"  target="">Transfer Station Services</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Landscaping-Material"  target="">Landscaping Material</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Solid-Waste-Metrics"  target="">Solid Waste Metrics</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Recycle-Coach"  target="">Recycle Coach</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Trash-and-Recycling/Zero-Waste-Los-Alamos"  target="">Zero Waste Los Alamos</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Records-and-Licenses" class="nav-has-children"  target="">Records and Licenses</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-14"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-14">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Records-and-Licenses/2RecordingFiling"  target="">Recording & Filing</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Records-and-Licenses/3Online-Records-Search"  target="">Online Records Search</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Records-and-Licenses/Inspection-of-Public-Records"  target="">Inspection of Public Records</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Records-and-Licenses/Get-Licensed"  target="">Get Licensed</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Police-Services" class="nav-has-children"  target="">Police Services</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-15"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-15">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Calling-9-1-1"  target="">Calling 9-1-1</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Civil-Process"  target="">Civil Process</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Compliments-and-Complaints"  target="">Compliments and Complaints</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/LAPD-Records"  target="">LAPD Records</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Police-Department"  target="_self">Los Alamos PD</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Police-Report"  target="">Report Request</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Submit-a-Crime-Tip"  target="_blank">Submit a Crime Tip</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Police-Services/Youth-Cadets"  target="">Youth Cadets</a></li></ul></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Victim-Services" class=""  target="">Victim Services</a></li><li class=" "><a  href="https://www.losalamosnm.gov/Services/Fire-Services" class="nav-has-children"  target="">Fire Department Services</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-5-nav-item-seq-17"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-5-nav-item-seq-17">
+          
+            <li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Fire-Marshal"  target="_self">Fire Marshal's Office</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Ambulance-Billing-and-Medical-Records"  target="_self">Ambulance Billing and Medical Records</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Property-Assessment"  target="_blank">Property Assessment</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Learn-About-Ready-Set-Go"  target="_self">Learn About Ready, Set, Go!</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/LAFD-Tour-Form"  target="_self">Fire Station Tour or Event Request Form</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Wildland-Division-Redirect"  target="_self">Wildland Fire Preparation and Information</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Join-the-LAFD-Team"  target="_self">Join the LAFD Team!</a></li><li  class=" "><a href="https://www.losalamosnm.gov/Services/Fire-Services/Fire-Department"  target="_self">Link to the Fire Department</a></li></ul></li></ul></li>
+          
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>
+			
+			<div class="header-search-control-container" id="header-search">
+				<div class="search-inner-container">
+					<div class="sc-search-panel" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;ctl08_btnSearch&#39;)">
+	<label for="ctl08_txtSearch" id="ctl08_lblSearch" class="sc-search-label">Search</label><input name="ctl08$txtSearch" type="text" id="ctl08_txtSearch" class="sc-search-text" placeholder="Search Site..." /><input type="submit" name="ctl08$btnSearch" value="Search" id="ctl08_btnSearch" class="sc-search-button" />
+</div>
+					<div role="status" id="predictiveResults"></div>
+				</div>
+			</div>
+    </div>
+</div>
+
+            </header>
+            <div class="content-outer-container">
+                <div id="main" role="main" class="main-outer-container clearfix">
+                        
+                        <div class="content-main-container">
+                            <div class="grid">
+					            <div class="col-xs-12">
+						            <nav id="breadcrumbs-container" aria-label="You Are Here :">
+							            <span role="list">
+<span role="listitem">
+	<a href="https://www.losalamosnm.gov/Home"  lang="en-US">Home</a>
+	<span class="nav-separator" aria-hidden="true" role="presentation">/</span>
+</span>
+          <span role="listitem"><a href="https://www.losalamosnm.gov/Government" >Government</a><span class='nav-separator' aria-hidden="true" role="presentation">/</span></span><span role="listitem">
+	<a href="https://www.losalamosnm.gov/Government/Municipal-Codes" >
+		Municipal Codes
+	</a>
+	<span class='nav-separator' aria-hidden="true" role="presentation">/</span>
+</span>
+<span role="listitem">
+	<a href="https://www.losalamosnm.gov/Government/Municipal-Codes/Ordinances-Resolutions-Liquor-Licenses" >
+		Ordinances, Resolutions, & Liquor Licenses
+	</a>
+	<span class='nav-separator' aria-hidden="true" role="presentation">/</span>
+</span>
+<span class="current-page" role="listitem" aria-current="page" >Proposed Ordinances</span>
+          
+          </span>
+						            </nav>
+					            </div>
+                      
+					            <div class="col-xs-12">
+						            <div class="main-inner-container">
+							            <div id="main-content" class="main-container clearfix">
+							              
+                            <!-- OC Layout Element Conent Template -->
+							              <!--normalTemplateStart--><div class="grid">
+    <div class="col-xs-12">
+        <h1 class='oc-page-title '>Proposed Ordinances</h1>
+        
+        
+        <hr />
+<h3>Ordinance Notices</h3>
+<hr />
+<div>
+<p><strong>NOTICE OF ADOPTION OF CODE ORDINANCE 02-352</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-352, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on December 8, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-352</strong></p>
+<p><strong>AN ORDINANCE AMENDING CHAPTER 12, BUSINESSES; ARTICLE II, REGISTRATIONS AND LICENSES; SECTION 12-31, DEFINITIONS; SECTION 12-33, BUSINESS REGISTRATION OR LICENSE REQUIRED; REPEALING SECTION 12-34, BUSINESS REGISTRATION FEE; SECTION 12-35, BUSINESS LICENSE FEE; SECTION 12-36, SEPARATE REGISTRATION OR LICENSE REQUIRED; SECTION 12-37, FEES; 12-38, DEFICIENCY; PENALTY; 12-39, REFUSAL OR REVOCATION OF LICENSE OR REGISTRATION; 12-40, FEE SHALL CONSTITUTE A LIEN; 12-41, LIEN ENFORCEMENT; 12-42, PAYMENT OF PROCEEDS OF SALE; 12-43, RECORDS</strong></p>
+<p>ADOPTED this 8th day of December 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="Code Ordinance 02-352.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/code-ordinance-02-352.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code-Ordinance-02-352.pdf<span class="file-info">(PDF,&nbsp;165KB)</span></a></p>
+<p>Publication Date: December 17, 2026</p>
+</div>
+<div>
+<div>
+<hr /></div>
+</div>
+<div>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 766</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS&nbsp;</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 766 was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on December 8, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.&nbsp;</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 766</strong></p>
+<p><strong>AN ORDINANCE APPROVING A METROPOLITAN REDEVELOPMENT ACT PROJECT, INCLUDING PUBLIC ASSISTANCE IN THE FORM OF A PROJECT GRANT, AND METROPOLITAN REDEVELOPMENT ACT DEVELOPMENT AGREEMENT FOR VE HOLDINGS NM LLC, A DOMESTIC LIMITED LIABILITY COMPANY REGISTERED TO DO BUSINESS IN NEW MEXICO</strong></p>
+<p>ADOPTED this 8th day of December 2026</p>
+<p>Council of the Incorporated County of Los Alamos&nbsp;</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<div>Full Text: <a title="Ordinance 766.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/ordinance-766.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-766.pdf<span class="file-info">(PDF,&nbsp;826KB)</span></a></div>
+</div>
+<div>&nbsp;</div>
+<div>Publication Date: December 17, 2026</div>
+<div>
+<div>
+<hr /></div>
+</div>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 765</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 765 was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on December 8, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 765</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF NAMBE PHARMACARE LA LLC, DBA NAMBE DRUGS LOS ALAMOS, A DOMESTIC LIMITED LIABILITY COMPANY QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>ADOPTED this 8<sup>th</sup> day of December 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="Ordinance 765.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/ordinance-765.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-765.pdf<span class="file-info">(PDF,&nbsp;868KB)</span></a></p>
+<p>Publication Date: December 17, 2026</p>
+<div>
+<hr /></div>
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-389</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-389. This will be considered by the County Council at an open meeting on Tuesday, December 15, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544. The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-381</strong></p>
+<p><strong>AN ORDINANCE ADDING SECTION 38-316 TO CHAPTER 38 (TRAFFIC AND VEHICLES), ARTICLE 5 (OPERATION) PROHIBITING THE USE OF ENGINE RETARDERS ON CERTAIN ROADS WITHIN THE COUNTY</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Code Ordinance02-389_Engine Brake.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/code-ordinance02-389_engine-brake.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code-Ordinance02-389_Engine-Brake.pdf<span class="file-info">(PDF,&nbsp;135KB)</span></a></p>
+<p>Publication Date: December 3, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-381</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-381. This will be considered by the County Council at an open meeting on Tuesday, December 15, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544. The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-381</strong></p>
+<p><strong>A CODE Ordinance AMENDING CHAPTER 16, DEVELOPMENT CODE, ARTICLE IV, DEVELOPMENT STANDARDS, Division 8, SIGNAGE, SECTION 16-65, SIGN STANDARDS</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Code Ordinance 02-381 - Sec._16_65.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/code-ordinance-02-381-sec._16_65.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code-Ordinance-02-381-Sec._16_65.pdf<span class="file-info">(PDF,&nbsp;2MB)</span></a></p>
+<p>Publication Date: December 3, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong>NOTICE OF ORDINANCE NO. 766</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 765.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, December 8, 2026, at 6:00 p.m., at the Los Alamos County Municipal Building Council Chambers, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 766</strong></p>
+<p><strong>AN ORDINANCE APPROVING A METROPOLITAN REDEVELOPMENT ACT PROJECT, INCLUDING PUBLIC ASSISTANCE IN THE FORM OF A PROJECT GRANT, AND METROPOLITAN REDEVELOPMENT ACT DEVELOPMENT AGREEMENT FOR VE HOLDINGS NM LLC, A DOMESTIC LIMITED LIABILITY COMPANY REGISTERED TO DO BUSINESS IN NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 766.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/ordinance-766.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-766.pdf<span class="file-info">(PDF,&nbsp;826KB)</span></a></p>
+<p>Publication Date: November 25, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ORDINANCE NO. 765</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 765.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, December 8, 2026, at 6:00 p.m., at the Los Alamos County Municipal Building Council Chambers, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 765</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF NAMBE PHARMACARE LA LLC, DBA NAMBE DRUGS LOS ALAMOS, A DOMESTIC LIMITED LIABILITY COMPANY QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 765.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/ordinance-765.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-765.pdf<span class="file-info">(PDF,&nbsp;868KB)</span></a></p>
+<p>Publication Date: November 25, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-352</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-357. This will be considered by the County Council at an open meeting on Tuesday, December 8, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544. The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong style="text-align: center;">INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-352</strong></p>
+<p><strong>An Ordinance AMENDING CHAPTER 12, Businesses; ARTICLE II, registrations and licenses; section 12-31, definitions; Section 12-33, Business registration or license required; repealing section 12-34, business registration fee; section 12-35, business license fee; section 12-36, separate registration or license required; section 12-37, fees; 12-38, deficiency; penalty; 12-39, refusal or revocation of license or registration; 12-40, fee shall constitute a lien; 12-41, lien enforcement; 12-42, payment of proceeds of sale; 12-43, records</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Code Ordinance 02-352.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/code-ordinance-02-352.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code-Ordinance-02-352.pdf<span class="file-info">(PDF,&nbsp;165KB)</span></a></p>
+<p>Publication Date: November 25, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong>NOTICE OF ORDINANCE NO. 763</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 763.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, November 17, 2026, at 6:00 p.m., at the Los Alamos County Municipal Building Council Chambers, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 763</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT ACT PROJECT AND METROPOLITAN REDEVELOPMENT ACT PLAN AND APPROVING A LOCAL ECONOMIC DEVELOPMENT ACT PROJECT PARTICIPATION AGREEMENT AND METROPOLITAN REDEVELOPMENT AGREEMENT FOR PUBLIC SUPPORT OF GRAND MESA PARTNERS 400 TRINITY DRIVE HILLTOP OWNERS LLC, A DELAWARE LIMITED LIABILITY COMPANY QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20261006_Ordinance 763_Guest House_with Exhibits A-I_signed aatf.pdf" href="/files/assets/public/v/1/ordinance-763_guest-house_with-exhibits-a-i_signed-aatf.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-763_Guest-House_with-Exhibits-A-I_signed-aatf.pdf<span class="file-info">(PDF,&nbsp;3MB)</span></a></p>
+<p>Publication Date: November 5, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 764</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance NO. 764, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on October 6, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 764</strong></p>
+<p>AN ORDINANCE APPROVING A METROPOLITAN REDEVELOPMENT ACT PROJECT, INCLUDING PUBLIC ASSISTANCE IN THE FORM OF A PROJECT GRANT, AND METROPOLITAN REDEVELOPMENT ACT DEVELOPMENT AGREEMENT FOR PIG AND FIG BAKERY AND CAF&Eacute;, LLP, A NEW MEXICO LIMITED LIABLITY PARTNERSHIP REGISTERED TO DO BUSINESS IN NEW MEXICO</p>
+<p>ADOPTED this 6th day of October 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 764_Pig Fig MRA_FINAL.pdf" href="/files/sharedassets/public/v/1/ordinance-764_pig-fig-mra_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-764_Pig-Fig-MRA_FINAL.pdf<span class="file-info">(PDF,&nbsp;810KB)</span></a></p>
+<p>Publication Date: October 8, 2026</p>
+<div>
+<div>
+<div>
+<hr /></div>
+</div>
+</div>
+<p><strong>NOTICE OF ORDINANCE NO. 761</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 761.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, October 27, 2026, at 6:00 p.m., at the Los Alamos County Fire Station No. 3 129 State Road 4, White Rock, New Mexico 87547.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 761</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF 1735 CENTRAL INVESTMENT LLC, A DOMESTIC LIMITED LIABILITY COMPANY AND QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="Ordinance 761_1735 Central Investment_FINAL.pdf" href="/files/sharedassets/public/v/1/ordinance-761_1735-central-investment_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-761_1735-Central-Investment_FINAL.pdf<span class="file-info">(PDF,&nbsp;3MB)</span></a></p>
+<p>Publication Date: October 15, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ADOPTION OF CODE ORDINANCE 02-387</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-387, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on September 29, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-387</strong></p>
+<p>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT&nbsp;PROJECT FOR PUBLIC SUPPORT OF 1735 CENTRAL INVESTMENT LLC, A&nbsp;DOMESTIC LIMITED LIABILITY COMPANY AND QUALIFIED TO CONDUCT&nbsp;BUSINESS IN THE STATE OF NEW MEXICO</p>
+<p>ADOPTED this 29th day of September 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 02-387.pdf" href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/ordinance-02-387.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-02-387.pdf<span class="file-info">(PDF,&nbsp;3MB)</span></a></p>
+<p>Publication Date: October 8, 2026</p>
+<div>
+<div>
+<div>
+<hr /></div>
+</div>
+</div>
+<p><strong>&nbsp;</strong></p>
+<p><strong>NOTICE OF ORDINANCE NO. 761</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 761.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, October 20, 2026, at 6:00 p.m., at the Los Alamos County Fire Station No. 3 129 State Road 4, White Rock, New Mexico 87547.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 761</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF 1735 CENTRAL INVESTMENT LLC, A DOMESTIC LIMITED LIABILITY COMPANY AND QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 761_1735 Central Investment_FINAL with Ex A.pdf" href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/ordinance-761_1735-central-investment_final-with-ex-a.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-761_1735-Central-Investment_FINAL-with-Ex-A.pdf<span class="file-info">(PDF,&nbsp;3MB)</span></a></p>
+<p>Publication Date: October 8, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ORDINANCE NO. 764</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 764.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, October 6, 2026, at 6:00 p.m., at the Los Alamos County Municipal Building Council Chambers, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 764</strong></p>
+<p><strong>AN ORDINANCE APPROVING A METROPOLITAN REDEVELOPMENT ACT PROJECT, INCLUDING PUBLIC ASSISTANCE IN THE FORM OF A PROJECT GRANT, AND METROPOLITAN REDEVELOPMENT ACT DEVELOPMENT AGREEMENT FOR PIG AND FIG BAKERY AND CAF&Eacute;, LLP, A NEW MEXICO LIMITED LIABLITY PARTNERSHIP REGISTERED TO DO BUSINESS IN NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="Ordinance 764_Pig Fig MRA_FINAL.pdf" href="/files/sharedassets/public/v/1/ordinance-764_pig-fig-mra_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-764_Pig-Fig-MRA_FINAL.pdf<span class="file-info">(PDF,&nbsp;810KB)</span></a></p>
+<p>Publication Date: September 24, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ADOPTION OF CODE ORDINANCE 759</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance 759, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on September 8, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 759</strong></p>
+<p><strong>AMENDING AND REPLACING ORDINANCE NO. 741 ADOPTED BY THE INCORPORATED COUNTY OF LOS ALAMOS (THE &ldquo;GOVERNMENTAL UNIT&rdquo;) ON MAY 20, 2025; AUTHORIZING THE EXECUTION AND DELIVERY OF AN AMENDED AND RESTATED LOAN AND SUBSIDY AGREEMENT (&ldquo;LOAN AGREEMENT&rdquo;) BY AND BETWEEN THE GOVERNMENTAL UNIT AND THE NEW MEXICO FINANCE AUTHORITY (&ldquo;NMFA&rdquo;), IN THE TOTAL AMOUNT OF $3,252,000 (&ldquo;LOAN&rdquo;), EVIDENCING A SPECIAL LIMITED OBLIGATION OF THE GOVERNMENTAL UNIT TO PAY A REVISED MAXIMUM REPAYABLE PRINCIPAL AMOUNT OF NO MORE THAN $2,627,000, TOGETHER WITH INTEREST, EXPENSES AND ADMINISTRATIVE FEES FOR THE PURPOSE OF FINANCING THE COSTS OF PHASES II AND III OF THE DENVER STEELS WATERLINE REPLACEMENTS INCLUDING REPLACEMENT OF LEAD SERVICE LINES (&ldquo;PROJECT&rdquo;), AND SOLELY IN THE MANNER DESCRIBED IN THE LOAN AGREEMENT; PROVIDING FOR THE PLEDGE AND PAYMENT OF THE LOAN SOLELY FROM THE NET REVENUES OF THE JOINT UTILITY SYSTEM OF THE GOVERNMENTAL UNIT; APPROVING THE FORM OF AND OTHER DETAILS CONCERNING THE LOAN AGREEMENT; RATIFYING ACTIONS HERETOFORE TAKEN; REPEALING ALL ACTION INCONSISTENT WITH THIS ORDINANCE; AND AUTHORIZING THE TAKING OF OTHER ACTIONS IN CONNECTION WITH THE EXECUTION AND DELIVERY OF THE LOAN AGREEMENT.</strong></p>
+<p>ADOPTED this 8<sup>th</sup> day of September 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260908_ordinance-759_nmfa-loan-amendm-dw-6651_final-signed-aatf.pdf" target="_blank" title="20260908_Ordinance 759_NMFA Loan Amendm DW-6651_FINAL signed aatf.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 759<span class="file-info">(PDF,&nbsp;621KB)</span></a></p>
+<p>Publication Date: September 8, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE 760</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 760, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on August 25, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 760</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF VE HOLDINGS NM LLC, A DOMESTIC LIMITED LIABILITY COMPANY QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>ADOPTED this 25<sup>th</sup> day of August 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20260804_Ordinance 760_VM Holdings_FINAL with Ex A_AL signed as to form.pdf" href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260804_ordinance-760_vm-holdings_final-with-ex-a_al-signed-as-to-form_1.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-760_VE-Holdings.pdf<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: September 3, 2026</p>
+<div>
+<div>
+<hr /></div>
+</div>
+<p><strong>NOTICE OF ADOPTION OF CODE ORDINANCE 02-385</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-385, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on August 25, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-371</strong></p>
+<p><strong>AN ORDINANCE AMENDING CHAPTER 40, ARTICLE III, SECTIONS 40-151 AND 40-152 OF THE CODE OF THE INCORPORATED COUNTY OF LOS ALAMOS PERTAINING TO THE NATURAL GAS SERVICE RATE SCHEDULE</strong></p>
+<p>ADOPTED this 25<sup>th</sup> day of August 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20260804_CO02-385_Gas Rates_FINAL 06-12-2026.pdf" href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260804_co02-385_gas-rates_final-06-12-2026.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>CO02-385_Gas-Rates.pdf<span class="file-info">(PDF,&nbsp;145KB)</span></a></p>
+<p>Publication Date: September 3, 2026</p>
+<div>
+<hr /></div>
+<p><strong>NOTICE OF ORDINANCE NO. 762</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 762.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, September 8, 2026, at 6:00 p.m., at the Los Alamos County Municipal Building Council Chambers, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 762</strong></p>
+<p>AN ORDINANCE REPEALING ORDINANCE NO. 754 AND GRANTING A CABLE FRANCHISE TO COMCAST CABLE COMMUNICATIONS MANAGEMENT, LLC, TO CONSTRUCT, OPERATE AND MAINTAIN A CABLE SYSTEM IN THE PUBLIC RIGHTS-OF-WAY AND TO PROVIDE CABLE SERVICE, WITHIN THE INCORPORATED COUNTY OF LOS ALAMOS; ESTABLISHING THE TERMS AND CONDITIONS OF THE FRANCHISE AGREEMENT; AND ESTABLISHING CERTAIN REMEDIES FOR THE VIOLATION OF THE FRANCHISE</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20260818_Ordinance 762_Comcast Corrected Name_FINAL with aatf.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260818_ordinance-762_comcast-corrected-name_final-with-aatf.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 762<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: August 27, 2026</p>
+<p><strong>&nbsp;</strong></p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ORDINANCE NO. 759</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 759.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, September 8, 2026, at 6:00 p.m., at Los Alamos County Municipal Building, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 759</strong></p>
+<p><strong>AMENDING AND REPLACING ORDINANCE NO. 741 ADOPTED BY THE INCORPORATED COUNTY OF LOS ALAMOS (THE &ldquo;GOVERNMENTAL UNIT&rdquo;) ON MAY 20, 2025; AUTHORIZING THE EXECUTION AND DELIVERY OF AN AMENDED AND RESTATED LOAN AND SUBSIDY AGREEMENT (&ldquo;LOAN AGREEMENT&rdquo;) BY AND BETWEEN THE GOVERNMENTAL UNIT AND THE NEW MEXICO FINANCE AUTHORITY (&ldquo;NMFA&rdquo;), IN THE TOTAL AMOUNT OF $3,252,000 (&ldquo;LOAN&rdquo;), EVIDENCING A SPECIAL LIMITED OBLIGATION OF THE GOVERNMENTAL UNIT TO PAY A REVISED MAXIMUM REPAYABLE PRINCIPAL AMOUNT OF NO MORE THAN $2,627,000, TOGETHER WITH INTEREST, EXPENSES AND ADMINISTRATIVE FEES FOR THE PURPOSE OF</strong> <strong>FINANCING THE COSTS OF PHASES II AND III OF THE DENVER STEELS WATERLINE REPLACEMENTS INCLUDING REPLACEMENT OF LEAD SERVICE LINES (&ldquo;PROJECT&rdquo;), AND SOLELY IN THE MANNER DESCRIBED IN THE LOAN AGREEMENT; PROVIDING FOR THE PLEDGE AND PAYMENT OF THE LOAN SOLELY FROM THE NET REVENUES OF THE JOINT UTILITY SYSTEM OF THE GOVERNMENTAL UNIT; APPROVING THE FORM OF AND OTHER DETAILS CONCERNING THE LOAN AGREEMENT; RATIFYING ACTIONS HERETOFORE TAKEN; REPEALING ALL ACTION INCONSISTENT WITH THIS ORDINANCE; AND AUTHORIZING THE TAKING OF OTHER ACTIONS IN CONNECTION WITH THE EXECUTION AND DELIVERY OF THE LOAN AGREEMENT.</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260908_ordinance-759_nmfa-loan-amendm-dw-6651_final-signed-aatf.pdf" target="_blank" title="20260908_Ordinance 759_NMFA Loan Amendm DW-6651_FINAL signed aatf.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance&nbsp;759<span class="file-info">(PDF,&nbsp;621KB)</span></a></p>
+<p>Publication Date: August 20, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-387</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Board of Public Utilities (BPU), Incorporated County of Los Alamos, State of New Mexico, will hold a public hearing on September 2, 2026 at 5:30 p.m. at the Los Alamos Municipal Building, 1000 Central Avenue in Council Chambers. At this open meeting, the BPU will receive and consider public comment on Los Alamos County Code Ordinance No. 02-387. A full copy of the ordinance is available for inspection during regular business hours at the Department of Public Utilities, 1000 Central Avenue, Suite 130. A full copy can also be viewed online at <a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees">https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees</a> under &ldquo;Proposed rate changes.&rdquo; Interested citizens are encouraged to attend this public hearing.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-387</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE DEPARTMENT OF PUBLIC UTILITIES&rsquo; WATER RATE SCHEDULES, CHAPTER 40, ARTICLE III, SECTIONS 40-171, 40-173, AND 40-175, AND ADDING NEW SECTIONS 40-176, 40-177, AND 40-178 TO THE INCORPORATED COUNTY OF LOS ALAMOS CODE</strong></p>
+<p>Board of Public Utilities</p>
+<p>Incorporated County of Los Alamos</p>
+<p>By: /s/ Robert B. Gibson, Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/assets/public/v/1/20260609_code-ordinance-02-387_water-rates_final-07-09-2026.pdf" target="_blank" title="20260609_Code Ordinance 02-387_Water Rates_FINAL 07-09-2026.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-387<span class="file-info">(PDF,&nbsp;245KB)</span></a></p>
+<p>Publication Date: August 13, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong>&nbsp;</strong></p>
+<p><strong>NOTICE OF ORDINANCE NO. 760</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 760.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, August 25, 2026, at 6:00 p.m., at Los Alamos County Municipal Building, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 760</strong></p>
+<p><strong>AN ORDINANCE ADOPTING A LOCAL ECONOMIC DEVELOPMENT PROJECT FOR PUBLIC SUPPORT OF VE HOLDINGS NM LLC, A DOMESTIC LIMITED LIABILITY COMPANY QUALIFIED TO CONDUCT BUSINESS IN THE STATE OF NEW MEXICO</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260804_ordinance-760_vm-holdings_final-with-ex-a_al-signed-as-to-form_1.pdf" target="_blank" title="20260804_Ordinance 760_VM Holdings_FINAL with Ex A_AL signed as to form.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 760<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: August 6, 2026</p>
+<hr />
+<p><strong>NOTICE OF CODE ORDINANCE 02-385</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-385.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, August 25, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-385</strong></p>
+<p>AN ORDINANCE AMENDING CHAPTER 40, ARTICLE III, SECTIONS 40-151 AND 40-152 OF THE CODE OF THE INCORPORATED COUNTY OF LOS ALAMOS PERTAINING TO THE NATURAL GAS SERVICE RATE SCHEDULE</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260804_co02-385_gas-rates_final-06-12-2026.pdf" target="_blank" title="20260804_CO02-385_Gas Rates_FINAL 06-12-2026.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-385<span class="file-info">(PDF,&nbsp;145KB)</span></a></p>
+<p>Publication Date: August 6, 2026</p>
+<hr />
+<p><strong>NOTICE OF ADOPTION OF CODE ORDINANCE 02-371</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-371, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on July 28, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-371</strong></p>
+<p><strong>A CODE ORDINANCE AMENDING CHAPTER 16, DEVELOPMENT CODE, ARTICLE V, ADMINISTRATION AND ENFORCEMENT, DIVISION 1, REVIEW AND DECISION-MAKING BODIES, SECTIONS 16-68, 16-69, 16-70, DIVISION 2, PROCEDURES, SECTIONS 16-71, 16-72, DIVISION 3, SPECIFIC DEVELOPMENT PROCEDURES, SECTIONS 16-73, 16-74, 16-75, DIVISION 4, NONCONFORMITIES, SECTIONS 16-79, 16-81, 16-83, DIVISION 5 CONSTRUCTION IMPROVEMENTS, SECTIONS 16-84, 16-91, 16-92, 16-93, AND DIVISION 6, VIOLATIONS, ENFORCEMENT, AND PENALTIES, SECTION 16-98</strong></p>
+<p>ADOPTED this 28<sup>th</sup> day of July 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260728_code-ordinance-02-371-amending-chapter-16-article-v_final.pdf" target="_blank" title="20260728_Code Ordinance 02-371 Amending Chapter 16 Article V_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-371<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: August 6, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong>NOTICE OF CODE ORDINANCE 02-371</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-371.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, July 28, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-371</strong></p>
+<p>A CODE ORDINANCE AMENDING CHAPTER 16, DEVELOPMENT CODE, ARTICLE V, ADMINISTRATION AND ENFORCEMENT, DIVISION 1, REVIEW AND DECISION-MAKING BODIES, SECTIONS 16-68, 16-69, 16-70, DIVISION 2, PROCEDURES, SECTIONS 16-71, 16-72, DIVISION 3, SPECIFIC DEVELOPMENT PROCEDURES, SECTIONS 16-73, 16-74, 16-75, DIVISION 4, NONCONFORMITIES, SECTIONS 16-79, 16-81, 16-83, DIVISION 5 CONSTRUCTION IMPROVEMENTS, SECTIONS 16-84, 16-91, 16-92, 16-93, AND DIVISION 6, VIOLATIONS, ENFORCEMENT, AND PENALTIES, SECTION 16-98</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/20260728_code-ordinance-02-371-amending-chapter-16-article-v_final.pdf" target="_blank" title="20260728_Code Ordinance 02-371 Amending Chapter 16 Article V_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance&nbsp;02-371<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: July16, 2026</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 756</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 756, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on July 7, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours. A summary of the subject matter of the Ordinance is contained in its title. This Notice constitutes compliance with Sections 3-17-3, 4-37-7 and Sections 6-14-4 through 6-14-7, NMSA 1978.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 756</strong></p>
+<p><strong>AN ORDINANCE AUTHORIZING THE ISSUANCE OF THE INCORPORATED COUNTY OF LOS ALAMOS, NEW MEXICO GROSS RECEIPTS TAX IMPROVEMENT REVENUE BONDS, SERIES 2026A (THE &ldquo; BONDS&rdquo;), IN THE PRINCIPAL AMOUNT NOT TO EXCEED $35,000,000 FOR THE PURPOSE OF ACQUIRING, EXTENDING, ENLARGING, BETTERING, REPAIRING AND OTHERWISE IMPROVING FIRE STATION NUMBER 4, FIRE FIGHTING AND SAFETY FACILITIES AND EQUIPMENT, AND OTHER PUBLIC BUILDINGS, FACILITIES AND INFRASTRUCTURE; PROVIDING THAT THE BONDS WILL BE PAYABLE AND COLLECTIBLE FROM CERTAIN GROSS RECEIPTS TAX REVENUES DISTRIBUTED TO THE COUNTY; PROVIDING FOR THE DISPOSITION OF THE RECEIPTS DERIVED FROM CERTAIN GROSS RECEIPTS TAX REVENUES; DELEGATING AUTHORITY TO THE COUNTY COUNCIL CHAIR AND COUNTY MANAGER TO APPROVE CERTAIN TERMS AND DETAILS OF THE BONDS AT THE TIME THE BONDS ARE PRICED; PRESCRIBING OTHER DETAILS CONCERNING THE BONDS AND GROSS RECEIPTS TAX REVENUES, INCLUDING BUT NOT LIMITED TO COVENANTS AND AGREEMENTS IN CONNECTION WITH THE BONDS AND THE FORM AND MANNER OF EXECUTION OF THE BONDS; AUTHORIZING THE PREPARATION OF A PRELIMINARY OFFICIAL STATEMENT AND THE FORM OF A FINAL OFFICIAL STATEMENT FOR THE MARKETING OF THE BONDS; AUTHORIZING THE EXECUTION AND DELIVERY OF A BOND PURCHASE AGREEMENT IF THE BONDS ARE SOLD IN A NEGOTATED SALE, AND OTHER AGREEMENTS AND CERTIFICATES IN CONNECTION WITH THE BONDS; RATIFYING ACTION PREVIOUSLY TAKEN IN CONNECTION WITH THE BONDS; AND REPEALING ALL ORDINANCES IN CONFLICT HEREWITH</strong></p>
+<p>ADOPTED this 7<sup>th</sup> day of July 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260609_ordinance-756_bond-parameters_final.pdf" target="_blank" title="20260609_Ordinance 756_Bond Parameters_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 756<span class="file-info">(PDF,&nbsp;290KB)</span></a></p>
+<p>Publication Date: July16, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong style="font-size: 1.1em;">NOTICE OF CODE ORDINANCE NO. 02-387</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Board of Public Utilities (BPU), Incorporated County of Los Alamos, State of New Mexico, will hold a public hearing on July 22, 2026 at 5:30 p.m. at the Los Alamos Municipal Building at 1000 Central Avenue in Room #110. At this open meeting, the BPU will consider and receive public comment on Los Alamos County Code Ordinance No. 02-38. A full copy of the ordinance is available for inspection during regular business hours at the Department of Public Utilities, 1000 Central Avenue, Suite 130. A full copy can also be viewed online at <a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees">https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees</a> under &ldquo;Proposed rate changes.&rdquo; Interested citizens are encouraged to attend this public hearing.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-387</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE DEPARTMENT OF PUBLIC UTILITIES&rsquo; WATER RATE SCHEDULES, CHAPTER 40, ARTICLE III, SECTIONS 40-171, 40-173, AND 40-175,AND ADDING NEW SECTIONS 40-176, 40-177, AND 40-178 TO THE INCORPORATEDCOUNTY OF LOS ALAMOS CODE</strong></p>
+<p>Board of Public Utilities of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Robert B. Gibson, Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/assets/public/v/1/20260609_code-ordinance-02-387_water-rates_final-07-09-2026.pdf" target="_blank" title="20260609_Code Ordinance 02-387_Water Rates_FINAL 07-09-2026.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-387<span class="file-info">(PDF,&nbsp;245KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">&nbsp;</strong></p>
+<p><strong style="font-size: 1.1em;">NOTICE OF CODE ORDINANCE NO. 02-385</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Board of Public Utilities (BPU), Incorporated County of Los Alamos, State of New Mexico, will hold a public hearing on July 22, 2026 at 5:30 p.m. at the Los Alamos Municipal Building at 1000 Central Avenue in Room #110. At this open meeting, the BPU will consider and receive public comment on Los Alamos County Code Ordinance No. 02-385.A full copy of the ordinance is available for inspection during regular business hours at the Department of Public Utilities, 1000 Central Avenue, Suite 130. A full copy can also be viewed online at <a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees">https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees</a> under &ldquo;Proposed rate changes.&rdquo; Interested citizens are encouraged to attend this public hearing.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-385</strong></p>
+<p><strong>AN ORDINANCE AMENDING CHAPTER 40, ARTICLE III, SECTIONS 40-151 AND 40-152 OF THE CODE OF THE INCORPORATED COUNTY OF LOS ALAMOS PERTAINING TO THE NATURAL GAS SERVICE RATE SCHEDULE</strong></p>
+<p>Board of Public Utilities of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Robert B. Gibson, Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/assets/public/v/1/20260804_co02-385_gas-rates_final-06-12-2026.pdf" target="_blank" title="20260804_CO02-385_Gas Rates_FINAL 06-12-2026.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-385<span class="file-info">(PDF,&nbsp;145KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">NOTICE OF ADOPTION OF CODE ORDINANCE 02-384</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-384, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on June 30, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-384</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE CODE OF ORDINANCES OF THE INCORPORATED COUNTY OF LOS ALAMOS BY AMENDING CHAPTER 6, ARTICLE I, SECTION 6-10, BITES; IMPOUNDING</strong></p>
+<p>ADOPTED this 30<sup>th</sup> day of June 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/assets/public/v/1/20260630_co02-384_section-6-10-bites-impound_final.pdf" target="_blank" title="20260630_CO02-384_Section 6-10 Bites-Impound_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-384<span class="file-info">(PDF,&nbsp;98KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">NOTICE OF ADOPTION OF CODE ORDINANCE 02-383</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-383, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on June 30, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-383</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE CODE OF ORDINANCES OF THE INCORPORATED COUNTY OF LOS ALAMOS BY REPEALING CHAPTER 8, BOARDS AND COMMISSIONS, AN ARTICLE XIV, IN ITS ENTIRETY AND REPLACING IT WITH PROVISIONS TO CREATE AN INCLUSIVITY BOARD</strong></p>
+<p>ADOPTED this 30<sup>th</sup> day of June 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260609_co02-383_inclusivity-board_final.pdf" target="_blank" title="20260609_CO02-383_Inclusivity Board_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Code&nbsp;Ordinance&nbsp;02-383<span class="file-info">(PDF,&nbsp;97KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">NOTICE OF ADOPTION OF ORDINANCE NO. 758</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 758, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on July 7, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 758</strong></p>
+<p><strong>AN ORDINANCE PROPOSING AMENDMENT TO ARTICLE V, SECTION 509, OF THE CHARTER OF THE INCORPORATED COUNTY OF LOS ALAMOS TO BE SUBMITTED TO THE ELECTORATE FOR ADOPTION OR REJECTION AT A GENERAL ELECTION ON NOVEMBER 3, 2026, PERTAINING TO PRIORITY OF BUDGETED EXPENDITURES</strong></p>
+<p>ADOPTED this 7<sup>th</sup> day of July 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/20260707_ordinance-758_charter-amendm-re-509_final.pdf" target="_blank" title="20260707_Ordinance-758_Charter-Amendm-re-509_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance&nbsp;758<span class="file-info">(PDF,&nbsp;91KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">NOTICE OF ADOPTION OF ORDINANCE NO. 757</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 757, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on July 7, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.&nbsp;</p>
+<p><strong style="font-size: 1.1em;">INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 757</strong></p>
+<p><strong>AN ORDINANCE PROPOSING AMENDMENT TO ARTICLE III, SECTION 305, SUBSECTION 305.3, OF THE CHARTER OF THE INCORPORATED COUNTY OF LOS ALAMOS TO BE SUBMITTED TO THE ELECTORATE FOR ADOPTION OR REJECTION AT A GENERAL ELECTION ON NOVEMBER 3, 2026, PERTAINING TO STANDING BOARDS AND COMMISSIONS AND AD HOC ADVISORY COMMITTEES</strong></p>
+<p>ADOPTED this 7<sup>th</sup> day of July 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/20260707_ordinance-757_charter-amendm-re-305.3_final.pdf" target="_blank" title="20260707_Ordinance-757_Charter-Amendm-re-305.3_FINAL.pdf" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 757<span class="file-info">(PDF,&nbsp;85KB)</span></a></p>
+<p>Publication Date: July 9, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong style="font-size: 1.1em;">NOTICE OF ORDINANCE NO. 758</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 758.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, July 7, 2026, at 6:00 p.m., at Los Alamos County Municipal Building, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 758</strong></p>
+<p><strong>AN ORDINANCE PROPOSING AMENDMENT TO ARTICLE V, SECTION 509, OF THE CHARTER OF THE INCORPORATED COUNTY OF LOS ALAMOS TO BE SUBMITTED TO THE ELECTORATE FOR ADOPTION OR REJECTION AT A GENERAL ELECTION ON NOVEMBER 3, 2026, PERTAINING TO PRIORITY OF BUDGETED EXPENDITURES</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="20260707_Ordinance-758_Charter-Amendm-re-509_FINAL.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/20260707_ordinance-758_charter-amendm-re-509_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance No. 758<span class="file-info">(PDF,&nbsp;91KB)</span></a></p>
+<p>Publication Date: June 25, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<div>&nbsp;</div>
+<p><strong>NOTICE OF ORDINANCE NO. 757</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 757.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, July 7, 2026, at 6:00 p.m., at Los Alamos County Municipal Building, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 757</strong></p>
+<p><strong>AN ORDINANCE PROPOSING AMENDMENT TO ARTICLE III, SECTION 305, SUBSECTION 305.3, OF THE CHARTER OF THE INCORPORATED COUNTY OF LOS ALAMOS TO BE SUBMITTED TO THE ELECTORATE FOR ADOPTION OR REJECTION AT A GENERAL ELECTION ON NOVEMBER 3, 2026, PERTAINING TO STANDING BOARDS AND COMMISSIONS AND AD HOC ADVISORY COMMITTEES</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="20260707_Ordinance-757_Charter-Amendm-re-305.3_FINAL.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/ordinances-and-resolutions/20260707_ordinance-757_charter-amendm-re-305.3_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance No. 757<span class="file-info">(PDF,&nbsp;85KB)</span></a></p>
+<p>Publication Date: June 25, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ORDINANCE NO. 756</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Ordinance No. 756.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, July 7, 2026, at 6:00 p.m., at Los Alamos County Municipal Building, 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 756</strong></p>
+<p><strong>AN ORDINANCE AUTHORIZING THE ISSUANCE OF THE INCORPORATED COUNTY OF LOS ALAMOS, NEW MEXICO GROSS RECEIPTS TAX IMPROVEMENT REVENUE BONDS, SERIES 2026A (THE &ldquo; BONDS&rdquo;), IN THE PRINCIPAL AMOUNT NOT TO EXCEED $35,000,000 FOR THE PURPOSE OF ACQUIRING, EXTENDING, ENLARGING, BETTERING, REPAIRING AND OTHERWISE IMPROVING FIRE STATION NUMBER 4, FIRE FIGHTING AND SAFETY FACILITIES AND EQUIPMENT, AND OTHER PUBLIC BUILDINGS, FACILITIES AND INFRASTRUCTURE; PROVIDING THAT THE BONDS WILL BE PAYABLE AND COLLECTIBLE FROM CERTAIN GROSS RECEIPTS TAX REVENUES DISTRIBUTED TO THE COUNTY; PROVIDING FOR THE DISPOSITION OF THE RECEIPTS DERIVED FROM CERTAIN GROSS RECEIPTS TAX REVENUES; DELEGATING AUTHORITY TO THE COUNTY COUNCIL CHAIR AND COUNTY MANAGER TO APPROVE CERTAIN TERMS AND DETAILS OF THE BONDS AT THE TIME THE BONDS ARE PRICED; PRESCRIBING OTHER DETAILS CONCERNING THE BONDS AND GROSS RECEIPTS TAX REVENUES, INCLUDING BUT NOT LIMITED TO COVENANTS AND AGREEMENTS IN CONNECTION WITH THE BONDS AND THE FORM AND MANNER OF EXECUTION OF THE BONDS; AUTHORIZING THE PREPARATION OF A PRELIMINARY OFFICIAL STATEMENT AND THE FORM OF A FINAL OFFICIAL STATEMENT FOR THE MARKETING OF THE BONDS; AUTHORIZING THE EXECUTION AND DELIVERY OF A BOND PURCHASE AGREEMENT IF THE BONDS ARE SOLD IN A NEGOTATED SALE, AND OTHER AGREEMENTS AND CERTIFICATES IN CONNECTION WITH THE BONDS; RATIFYING ACTION PREVIOUSLY TAKEN IN CONNECTION WITH THE BONDS; AND REPEALING ALL ORDINANCES IN CONFLICT HEREWITH</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="20260609_Ordinance 756_Bond Parameters_FINAL.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260609_ordinance-756_bond-parameters_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 756<span class="file-info">(PDF,&nbsp;290KB)</span></a></p>
+<p>Publication Date: June 18, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE 02-384</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-384.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, June 30, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-384</strong></p>
+<p>AN ORDINANCE AMENDING THE CODE OF ORDINANCES OF THE INCORPORATED COUNTY OF LOS ALAMOS BY AMENDING CHAPTER 6, ARTICLE I, SECTION 6-10, BITES; IMPOUNDING</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="20260630_CO02-384_Section 6-10 Bites-Impound_FINAL.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260630_co02-384_section-6-10-bites-impound_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-384<span class="file-info">(PDF,&nbsp;84KB)</span></a></p>
+<p>Publication Date: June 18, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE 02-383</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-383.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, June 30, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-383</strong></p>
+<p>AN ORDINANCE AMENDING THE CODE OF ORDINANCES OF THE INCORPORATED COUNTY OF LOS ALAMOS BY REPEALING CHAPTER 8, BOARDS AND COMMISSIONS, AN ARTICLE XIV, IN ITS ENTIRETY AND REPLACING IT WITH PROVISIONS TO CREATE AN INCLUSIVITY BOARD</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20260609_CO02-383_Inclusivity Board_FINAL.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260609_co02-383_inclusivity-board_final.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-383<span class="file-info">(PDF,&nbsp;97KB)</span></a></p>
+<p>Publication Date: June 18, 2026</p>
+<p>&nbsp;</p>
+<div>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 755</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 755, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on June 9, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 755</strong></p>
+<p><strong>AN ORDINANCE PROPOSING AMENDMENT TO ARTICLE III, SECTION 305, SUBSECTION 305.4, OF THE CHARTER OF THE INCORPORATED COUNTY OF LOS ALAMOS TO BE SUBMITTED TO THE ELECTORATE FOR ADOPTION OR REJECTION AT A GENERAL ELECTION ON NOVEMBER 3, 2026, PERTAINING TO STANDING BOARDS AND COMMISSIONS AND AD HOC ADVISORY COMMITTEES</strong></p>
+<p>ADOPTED this 9<sup>th</sup> day of June 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="Ordinance 755.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/ordinance-755.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 755<span class="file-info">(PDF,&nbsp;83KB)</span></a></p>
+<p>Publication Date: June 18, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE 02-380</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-380.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, June 30, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-380</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE DEPARTMENT OF PUBLIC UTILITIES&rsquo; WATER SERVICE RATE SCHEDULES, CHAPTER 40, ARTICLE III, SECTIONS 40-171, 40-173, AND 40-175, AND ADDING NEW SECTIONS 40-176, 40-177, AND 40-178 TO THE INCORPORATED COUNTY OF LOS ALAMOS CODE</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p><a title="Ordinance 755.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/ordinance-755.pdf" ordinance="" class="document ext-pdf"><i aria-hidden="true"></i>&lt;="" a=""&gt;Full Text:&nbsp;<span class="file-info">(PDF,&nbsp;83KB)</span></a><a title="20260609_Code Ordinance 02-380_Water Rates_FINAL 04-08-2026.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260609_code-ordinance-02-380_water-rates_final-04-08-2026.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code Ordinance 02-380<span class="file-info">(PDF,&nbsp;209KB)</span></a></p>
+<p>Publication Date: June 11, 2026</p>
+<p>&nbsp;</p>
+<p><strong>&nbsp;</strong></p>
+<hr />
+<p><strong>&nbsp;</strong></p>
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 754</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 754, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on June 9, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 754</strong></p>
+<p><strong>AN ORDINANCE GRANTING A CABLE FRANCHISE TO COMCAST OF FLORIDA/MICHIGAN/NEW MEXICO/PENNSYLVANIA/WASHINGTON LLC, TO CONSTRUCT, OPERATE AND MAINTAIN A CABLE SYSTEM IN THE PUBLIC RIGHTS-OF-WAY AND TO PROVIDE CABLE SERVICE, WITHIN THE INCORPORATED COUNTY OF LOS ALAMOS; ESTABLISHING THE TERMS AND CONDITIONS OF THE FRANCHISE AGREEMENT; AND ESTABLISHING CERTAIN REMEDIES FOR THE VIOLATION OF THE FRANCHISE</strong></p>
+<p>ADOPTED this 9<sup>th</sup> day of June 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="20260505_Ordinance 754.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20260505_ordinance-754.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance 754<span class="file-info">(PDF,&nbsp;1MB)</span></a></p>
+<p>Publication Date: June 11, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE 02-379</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Council of the Incorporated County of Los Alamos, State of New Mexico, has directed publication of Los Alamos County Code Ordinance 02-379.&nbsp; This will be considered by the County Council at an open meeting on Tuesday, June 9, 2026, at 6:00 p.m., at the County Municipal Building, located at 1000 Central Avenue, Los Alamos, New Mexico 87544.&nbsp; The full copy is available for inspection or purchase, during regular business hours, in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-379</strong></p>
+<p><strong>AN ORDINANCE AMENDING CHAPTER 40, ARTICLE III, SECTIONS 40-151 AND 40-152 OF THE CODE OF THE INCORPORATED COUNTY OF LOS ALAMOS PERTAINING TO THE NATURAL GAS SERVICE RATE SCHEDULE</strong></p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="LA Code Ordinance 02-379.pdf" href="/files/content/public/v/92/government/municipal-codes/ordinances-resolutions-liquor-licenses/proposed-ordinances/la-code-ordinance-02-379.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>LA-Code-Ordinance-02-379.pdf<span class="file-info">(PDF,&nbsp;122KB)</span></a></p>
+<p>Publication Date: 5/21/2026</p>
+<p>&nbsp;</p>
+<div>
+<hr /></div>
+<p>&nbsp;</p>
+<p><strong style="font-size: 1.1em;">NOTICE OF ADOPTION OF CODE ORDINANCE 02-378</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Code Ordinance 02-378, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on May 5, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE 02-378</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE CODE OF ORDINANCES OF THE INCORPORATED COUNTY OF LOS ALAMOS BY AMENDING SECTIONS 38-92 AND 38-315 OF CHAPTER 38, TRAFFIC AND VEHICLES, RELATING TO THE PENALTY FOR USE OF HANDHELD MOBILE COMMUNICATION DEVICES WHILE DRIVING</strong></p>
+<p>ADOPTED this 5th day of May 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text: <a title="Code Ordinance 02-378 Full Text" href="/files/sharedassets/public/v/2/government/elected-officials/clerks/documents/proclamations-resolutions-notices/code-ordinance-co-02-378.pdf.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Code-Ordinance-CO-02-378<span class="file-info">(PDF,&nbsp;150KB)</span></a></p>
+<p>Publication Date: May 14, 2026</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-380</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Board of Public Utilities (BPU), Incorporated County of Los Alamos, State of New Mexico, will hold a public hearing on May 20, 2026 at 5:30 p.m. at the Los Alamos Municipal Building at 1000 Central Avenue in Room #110. At this open meeting, the BPU will consider and receive public comment on Los Alamos County Code Ordinance No. 02-380. A full copy of the ordinance is available for inspection during regular business hours at the Department of Public Utilities at 1000 Central Avenue, Suite 130. A full copy can also be viewed online at <a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees">https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees</a> under &ldquo;Proposed rate changes.&rdquo; Interested citizens are encouraged to attend this public hearing.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-380</strong></p>
+<p><strong>AN ORDINANCE AMENDING THE DEPARTMENT OF PUBLIC UTILITIES&rsquo; WATER SERVICE RATE SCHEDULES, CHAPTER 40, ARTICLE III, SECTIONS 40-171, 40-173, AND 40-175, AND ADDING NEW SECTIONS 40-176, 40-177, AND 40-178 TO THE INCORPORATED COUNTY OF LOS ALAMOS CODE</strong></p>
+<p>Board of Public Utilities of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Robert B. Gibson, Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk&nbsp;</p>
+<p>Publication Date: May 7, 2026</p>
+<p><strong>&nbsp;</strong></p>
+<hr />
+<p><strong>&nbsp;</strong></p>
+<br />
+<p><strong>NOTICE OF CODE ORDINANCE NO. 02-379</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the Board of Public Utilities (BPU), Incorporated County of Los Alamos, State of New Mexico, will hold a public hearing on May 6, 2026 at 5:30 p.m. at the Los Alamos Municipal Building at 1000 Central Avenue in Room #330. At this open meeting, the BPU will consider and receive public comment on Los Alamos County Code Ordinance No. 02-379. A full copy of the ordinance is available for inspection during regular business hours at the Department of Public Utilities at 1000 Central Avenue, Suite 130. A full copy can also be viewed online at <a href="https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees">https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees</a> under &ldquo;Proposed rate changes.&rdquo; Interested citizens are encouraged to attend this public hearing.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS CODE ORDINANCE NO. 02-379</strong></p>
+<p><strong>AN ORDINANCE AMENDING CHAPTER 40, ARTICLE III, SECTIONS 40-151 AND 40-152 OF THE CODE OF THE INCORPORATED COUNTY OF LOS ALAMOS PERTAINING TO THE NATURAL GAS SERVICE RATE SCHEDULE</strong></p>
+<p>Board of Public Utilities of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Robert B. Gibson, Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<hr />
+<p><strong>NOTICE OF ADOPTION OF ORDINANCE NO. 753</strong></p>
+<p><strong>STATE OF NEW MEXICO, COUNTY OF LOS ALAMOS</strong></p>
+<p>Notice is hereby given that the following Ordinance No. 753, was duly adopted and approved by the County Council of the Incorporated County of Los Alamos, State of New Mexico, on March 31, 2026. The full copy is available for inspection or purchase in the County Clerk&rsquo;s Office: 1000 Central Avenue, Suite 240, during regular business hours.</p>
+<p><strong>INCORPORATED COUNTY OF LOS ALAMOS ORDINANCE NO. 753</strong></p>
+<p><strong>AN ORDINANCE AUTHORIZING A LEASE FOR A CERTAIN PORTION OF THE COUNTY-OWNED GOLF COURSE COMMUNITY BUILDING TO 19<sup>TH</sup> HOLE SPORTS PUB LLC, A NEW MEXICO LIMITED LIABILITY COMPANY</strong></p>
+<p>ADOPTED this 31<sup>st</sup> day of March 2026</p>
+<p>Council of the Incorporated County of Los Alamos</p>
+<p>By: /s/ Randall T. Ryti, Council Chair</p>
+<p>Attest: /s/ Michael D. Redondo, County Clerk</p>
+<p>Full Text:&nbsp;<a title="20251211-Ordinance 753.pdf" href="/files/sharedassets/public/v/1/government/elected-officials/clerks/documents/proclamations-resolutions-notices/20251211-ordinance-753.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance-753.pdf<span class="file-info">(PDF,&nbsp;2MB)</span></a></p>
+<p>Publication Date: 4/2/2026</p>
+</div>
+
+
+      
+        
+            
+        
+    </div>
+    
+    
+</div><!--normalTemplateEnd-->
+                            
+                            
+                            
+							            </div>
+						            </div>
+					            </div>
+                        
+                            </div>
+                        </div>
+                        <div class="back-to-top-container text-center">
+                            <a href="#body-top" id="back-to-top"><i aria-hidden="true"></i><span class="js-visuallyhidden">Back to top</span></a>
+                        </div>
+                </div>
+            </div><!--groupTemplateEnd-->
+            <footer>
+                
+                    <div class="footer-outer-container footer-first-row">
+                        <div class="footer-container clearfix">
+                            <div class="grid grid-pad">
+                                <div class="col-xs-12 col-s-6 col-m-3 col-lg-3 contact-us-footer-widget" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Contact us</h3>
+			
+	<p><strong>Los Alamos County</strong><br />
+Municipal Building<br />
+1000 Central Avenue<br />
+Los Alamos, New Mexico 87544, USA</p>
+<p class="view-map"><a href="https://goo.gl/maps/2uj2Bp7uC1cNMQe96" target="_blank">View on Map</a></p>
+<p>Phone: <a href="tel:5056628333">505-662-8333</a><br />
+Email: <a href="mailto:CustomerCare@losalamosnm.gov">CustomerCare@losalamosnm.gov</a></p>
+
+
+	<ul class="footer-links without-icons ">   </ul>
+	
+</div><div class="col-xs-12 col-s-6 col-m-3 col-lg-3" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Share &amp; connect</h3>
+			
+	
+	<ul class="footer-links without-icons ">  <li>
+<a href="https://www.losalamosnm.gov/Community/Have-your-say-Los-Alamos" target="_self"  >Have your say</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/News-media" target="_self"  >Sign up for news</a>
+</li>
+          <li>
+<a href="https://www.instagram.com/losalamoscounty/" target="_blank"  >Instagram</a>
+</li>
+          <li>
+<a href="https://www.facebook.com/losalamoscounty" target="_blank"  >Facebook</a>
+</li>
+          <li>
+<a href="https://www.linkedin.com/company/los-alamos-county-nm" target="_blank"  >LinkedIn</a>
+</li>
+          <li>
+<a href="https://nextdoor.com/pages/los-alamos-county" target="_blank"  >Nextdoor</a>
+</li>
+          <li>
+<a href="https://losalamoscountyimages.smugmug.com/" target="_blank"  >SmugMug</a>
+</li>
+           </ul>
+	
+</div><div class="col-xs-12 col-s-6 col-m-3 col-lg-3" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Los Alamos ...</h3>
+			
+	
+	<ul class="footer-links without-icons ">  <li>
+<a href="https://www.losalamosnm.gov/Government/Transparent-Los-Alamos-County/About-Los-Alamos" target="_self"  >About our community</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Accessible-Los-Alamos" target="_blank"  >Accessible Los Alamos</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Alerts-current-conditions" target="_self"  >Alerts & current conditions</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/News-media/Image-galleries" target="_self"  >Image galleries</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Projects" target="_self"  >Projects & initiatives</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Events" target="_self"  >Upcoming events</a>
+</li>
+           </ul>
+	
+</div><div class="col-xs-12 col-s-6 col-m-3 col-lg-3 quick-links-footer-widget" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">... where discoveries are made</h3>
+			
+	
+	<ul class="footer-links without-icons ">  <li>
+<a href="https://www.losalamosnm.gov/Business/Business-event-directory" target="_self"  >Business & event directory</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Library" target="_self"  >Library</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Open-Space-Trails/Trailheads-Canyons" target="_self"  >Trails around the Pajarito Plateau</a>
+</li>
+          <li>
+<a href="https://www.losalamosnm.gov/Community/Parks-and-Recreation/Open-Space-Trails/Vistas-and-Viewpoints" target="_self"  >Vistas and viewpoints</a>
+</li>
+           </ul>
+	
+</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                <div class="footer-outer-container footer-second-row">
+                    <div class="footer-container clearfix">
+                        <div class="grid grid-pad footer-secondary-links">
+                            <div class="col-xs-12 col-m-7">
+                                
+                                    <div><a href="https://www.losalamosnm.gov/Home" target="_self"  >Disclaimer & Copyright</a>&nbsp;| <a href="https://www.losalamosnm.gov/Privacy-Statement" target="_self"  >Privacy statement</a>&nbsp;| <a href="https://www.losalamosnm.gov/Site-Footer/Sub-Footer-Links/Sitemap-for-Website" target="_self"  >Sitemap</a>&nbsp;| <a href="https://www.losalamosnm.gov/A-Z-Index" target="_self"  >A - Z Index</a>&nbsp;| </div>
+                                
+                            </div>
+                            <div class="col-xs-12 col-m-5 powered-by">
+                                <div class="right">
+                                    &copy; 2026 Official site of Los Alamos County, NM&nbsp;|&nbsp;<span class="powered-by">Powered by <a href="https://granicus.com/solution/govaccess/opencities/" target="_blank">Granicus</a></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/files/oc-resources/b9015858-988c-48a4-9473-7c193df083e4/JsTextSnippets.js?ocsvclang=en-US" type="text/javascript"></script><script></script>
+    
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CPB64PCHT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CPB64PCHT5');
+</script>
+    
+    
+
+<script type="text/javascript">
+//<![CDATA[
+window.__TsmHiddenField = $get('ctl04_seamless_script_manager_TSM');//]]>
+</script>
+</form>
+</body>
+</html>
