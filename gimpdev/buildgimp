@@ -71,6 +71,10 @@ while [[ $# -gt 0 ]]; do
             clean=all
             shift
             ;;
+        justbuild)
+            justbuild=1
+            shift
+            ;;
     -*|--*)
       echo "Unknown option $1"
       usage
