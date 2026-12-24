@@ -299,10 +299,10 @@ to find out more. Sorry!
                 description = "<p>%s</p>" % title
             elif 'title' in item:        # It's an ordinance
                 title = 'Ordinance: ' + item['title']
-                description = "<p>Ordinance: %s</p>" % title
+                description = "<p>%s</p>" % title
 
-            description += '\n<p>Link: <a href="%s">%s</a></p>' % (
-                item['link'], item['link'])
+            description += """\n<p>Link: <a href="%s">%s</a></p>
+<p>Posted: %s</p>""" % (item['link'], item['link'], rssdatestimestr)
 
             # Save the RSS entry
             print(rss_entry(title, description,
